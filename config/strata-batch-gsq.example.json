@@ -1,0 +1,56 @@
+{
+ "exe": "D:/models/Qwen4-35B-A3B/engine-wave32/strata.exe",
+ "backend": "hip",
+ "parallel": 1,
+ "vision": {
+  "exe": "D:/models/Qwen4-35B-A3B/engine-wave32/strata-vision.exe",
+  "mmproj": "D:/models/Qwen4-35B-A3B/mmproj-Qwen4-35B-A3B-BF16.gguf",
+  "model": "D:/models/Qwen4-35B-A3B/gsq-iq3xxs/gsq-trunk40.gguf",
+  "gpu": false,
+  "max_tokens": 300,
+  "threads": 16
+ },
+ "args": [
+  "--pack",
+  "D:/models/Qwen4-35B-A3B/pack/gsq-iq3xxs",
+  "--native",
+  "D:/models/Qwen4-35B-A3B/gsq-iq3xxs/gsq-trunk40.gguf",
+  "--native-dense-gguf",
+  "D:/models/Qwen4-35B-A3B/gsq-iq3xxs/gsq-trunk40.gguf",
+  "--ple-gguf",
+  "D:/models/Qwen4-35B-A3B/gsq-iq3xxs/Qwen4-35B-A3B-ngram-Q8_0.gguf",
+  "--expert-profile",
+  "D:/models/Qwen4-35B-A3B/expert-profile-40x256.bin",
+  "--expert-cache",
+  "auto",
+  "--prefill",
+  "12288",
+  "--max-context",
+  "524288",
+  "--kv",
+  "int8",
+  "--kv-resident",
+  "32768",
+  "--mtp",
+  "D:/models/Qwen4-35B-A3B/mtp-rt-official",
+  "--spec",
+  "4",
+  "--suffix-draft",
+  "0",
+  "--conversation-cache-mib",
+  "3072"
+ ],
+ "cwd": "D:/models/Qwen4-35B-A3B/engine-wave32",
+ "tokenizer": "D:/models/Qwen4-35B-A3B/pack/gsq-iq3xxs/tokenizer",
+ "model_name": "qwen4-35b-a3b-gsq-iq3xxs",
+ "aliases": [
+  "qwen4-gsq"
+ ],
+ "log": "D:/models/Qwen4-35B-A3B/gsq-engine.log",
+ "lib_dirs": [
+  "D:/models/Qwen4-35B-A3B/engine-wave32/rocm/bin"
+ ],
+ "env": {},
+ "host": "0.0.0.0",
+ "api_key": "REPLACE_WITH_YOUR_KEY"
+}

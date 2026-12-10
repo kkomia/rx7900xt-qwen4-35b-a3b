@@ -1,0 +1,61 @@
+{
+ "kv": "k8v4",
+ "ctx": 524288,
+ "loaded": true,
+ "cache_max_tokens": 524288,
+ "ram": {
+  "used_gib": 30.3,
+  "total_gib": 46.8
+ },
+ "decode_run1": {
+  "timings": {
+   "cache_n": 0,
+   "prompt_n": 36,
+   "prompt_ms": 166.2,
+   "prompt_per_token_ms": 4.617,
+   "prompt_per_second": 216.6,
+   "predicted_n": 384,
+   "predicted_ms": 2370.5,
+   "predicted_per_token_ms": 6.173,
+   "predicted_per_second": 162.0,
+   "draft_n": 396,
+   "draft_n_accepted": 251,
+   "at": 1796877507
+  },
+  "answer_head": "The user wants a Python function that merges two sorted lists, plus an explanation of complexity. Straightforward technical request. Let me write a clean, correct implementation, explain the algorithm"
+ },
+ "decode_run2": {
+  "timings": {
+   "cache_n": 32,
+   "prompt_n": 4,
+   "prompt_ms": 30.4,
+   "prompt_per_token_ms": 7.6,
+   "prompt_per_second": 131.6,
+   "predicted_n": 384,
+   "predicted_ms": 2392.2,
+   "predicted_per_token_ms": 6.23,
+   "predicted_per_second": 160.5,
+   "draft_n": 405,
+   "draft_n_accepted": 248,
+   "at": 1796877511
+  },
+  "answer_head": "The user wants a Python function that merges two sorted lists, plus an explanation of complexity. Straightforward technical request. Let me write a clean, correct implementation, explain the algorithm"
+ },
+ "prefill": {
+  "timings": {
+   "cache_n": 0,
+   "prompt_n": 2819,
+   "prompt_ms": 1973.1,
+   "prompt_per_token_ms": 0.7,
+   "prompt_per_second": 1428.7,
+   "predicted_n": 8,
+   "predicted_ms": 52.5,
+   "predicted_per_token_ms": 6.562,
+   "predicted_per_second": 152.4,
+   "draft_n": 6,
+   "draft_n_accepted": 5,
+   "at": 1796877515
+  },
+  "prompt_tokens": 2819
+ }
+}

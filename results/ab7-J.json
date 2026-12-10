@@ -1,0 +1,30 @@
+{
+ "tag": "J",
+ "label": "k8v4  single slot  ctx 524288 with a 500K prompt",
+ "kv": "k8v4",
+ "ctx": 524288,
+ "prefill_arg": null,
+ "loaded": true,
+ "cache_max_tokens": 524288,
+ "prompt_tokens": 504820,
+ "wall_s": 370.6954274177551,
+ "timings": {
+  "cache_n": 0,
+  "prompt_n": 504820,
+  "prompt_ms": 369973.6,
+  "prompt_per_token_ms": 0.733,
+  "prompt_per_second": 1364.5,
+  "predicted_n": 51,
+  "predicted_ms": 461.0,
+  "predicted_per_token_ms": 9.039,
+  "predicted_per_second": 110.6,
+  "draft_n": 48,
+  "draft_n_accepted": 34,
+  "at": 1796877433
+ },
+ "answer": "8427, 3915",
+ "needle_8427": true,
+ "needle_3915": true,
+ "chars": 2937023,
+ "ratio": 0.17135035292565473
+}

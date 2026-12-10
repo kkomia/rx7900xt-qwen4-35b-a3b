@@ -1,0 +1,77 @@
+{
+ "A": {
+  "label": "official 0.1.76, no switches",
+  "failed": false,
+  "prefill": {
+   "11000": {
+    "prompt_tokens": 7656,
+    "tok_s": 2378.5
+   },
+   "26000": {
+    "prompt_tokens": 18107,
+    "tok_s": 2561.3
+   }
+  },
+  "decode": {
+   "predicted_n": 384,
+   "tok_s": 158.1,
+   "draft_accepted": 251,
+   "draft_n": 396,
+   "answer_head": "The user wants a Python function that merges two sorted lists, plus an explanation of complexity. Straightforward technical request. Let me write a clean, correct implementation, explain the algorithm"
+  }
+ },
+ "B": {
+  "label": "official 0.1.76 + RDNA23_EXACT",
+  "failed": false,
+  "prefill": {
+   "11000": {
+    "prompt_tokens": 7656,
+    "tok_s": 2162.9
+   },
+   "26000": {
+    "prompt_tokens": 18107,
+    "tok_s": 2285.8
+   }
+  },
+  "decode": {
+   "predicted_n": 384,
+   "tok_s": 162.4,
+   "draft_accepted": 248,
+   "draft_n": 405,
+   "answer_head": "The user wants a Python function that merges two sorted lists, plus an explanation of complexity. Straightforward technical request. Let me write a clean, correct implementation, explain the algorithm"
+  }
+ },
+ "C": {
+  "label": "fork wave32 build, no switches",
+  "failed": false,
+  "prefill": {
+   "11000": {
+    "prompt_tokens": 7656,
+    "tok_s": 2635.3
+   },
+   "26000": {
+    "prompt_tokens": 18107,
+    "tok_s": 2988.5
+   }
+  },
+  "decode": {
+   "predicted_n": 384,
+   "tok_s": 165.3,
+   "draft_accepted": 247,
+   "draft_n": 408,
+   "answer_head": "The user wants a Python function that merges two sorted lists, plus an explanation of complexity. Straightforward technical request. Let me write a clean, correct implementation, explain the algorithm"
+  }
+ },
+ "D": {
+  "label": "fork wave32 build + README switches",
+  "failed": false,
+  "prefill": {},
+  "decode": {
+   "predicted_n": 384,
+   "tok_s": 172.9,
+   "draft_accepted": 268,
+   "draft_n": 421,
+   "answer_head": "The user wants a Python function that merges two sorted lists, plus an explanation of complexity. Straightforward technical request. Let me write a clean, correct implementation, explain the algorithm"
+  }
+ }
+}

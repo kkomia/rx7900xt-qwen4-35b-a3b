@@ -1,0 +1,30 @@
+{
+ "tag": "E",
+ "label": "int8  single slot  ctx 524288 (same 252K prompt as arm A)",
+ "kv": "int8",
+ "ctx": 524288,
+ "prefill_arg": null,
+ "loaded": true,
+ "cache_max_tokens": 524288,
+ "prompt_tokens": 252526,
+ "wall_s": 76.38930034637451,
+ "timings": {
+  "cache_n": 0,
+  "prompt_n": 252526,
+  "prompt_ms": 75875.8,
+  "prompt_per_token_ms": 0.3,
+  "prompt_per_second": 3328.1,
+  "predicted_n": 46,
+  "predicted_ms": 370.7,
+  "predicted_per_token_ms": 8.059,
+  "predicted_per_second": 124.1,
+  "draft_n": 42,
+  "draft_n_accepted": 31,
+  "at": 1796876241
+ },
+ "answer": "8427, 3915",
+ "needle_8427": true,
+ "needle_3915": true,
+ "chars": 1468879,
+ "ratio": 0.17135035292565473
+}

@@ -1,0 +1,30 @@
+{
+ "tag": "C",
+ "label": "fp16  single slot  ctx 262144",
+ "kv": "fp16",
+ "ctx": 262144,
+ "prefill_arg": null,
+ "loaded": true,
+ "cache_max_tokens": 262144,
+ "prompt_tokens": 252526,
+ "wall_s": 91.20499539375305,
+ "timings": {
+  "cache_n": 0,
+  "prompt_n": 252526,
+  "prompt_ms": 90737.6,
+  "prompt_per_token_ms": 0.359,
+  "prompt_per_second": 2783.0,
+  "predicted_n": 46,
+  "predicted_ms": 312.9,
+  "predicted_per_token_ms": 6.802,
+  "predicted_per_second": 147.0,
+  "draft_n": 42,
+  "draft_n_accepted": 31,
+  "at": 1796875040
+ },
+ "answer": "8427, 3915",
+ "needle_8427": true,
+ "needle_3915": true,
+ "chars": 1468879,
+ "ratio": 0.17135035292565473
+}

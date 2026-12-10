@@ -1,0 +1,77 @@
+{
+ "A": {
+  "label": "official 0.1.76, no switches",
+  "failed": false,
+  "prefill": {
+   "11000": {
+    "prompt_tokens": 7691,
+    "tok_s": 2231.7
+   },
+   "26000": {
+    "prompt_tokens": 18198,
+    "tok_s": 2433.5
+   }
+  },
+  "decode": {
+   "predicted_n": 384,
+   "tok_s": 149.4,
+   "draft_accepted": 247,
+   "draft_n": 408,
+   "answer_head": ""
+  }
+ },
+ "B": {
+  "label": "official 0.1.76 + RDNA23_EXACT",
+  "failed": false,
+  "prefill": {
+   "11000": {
+    "prompt_tokens": 7660,
+    "tok_s": 2030.0
+   },
+   "26000": {
+    "prompt_tokens": 17962,
+    "tok_s": 2187.1
+   }
+  },
+  "decode": {
+   "predicted_n": 384,
+   "tok_s": 152.7,
+   "draft_accepted": 243,
+   "draft_n": 420,
+   "answer_head": ""
+  }
+ },
+ "C": {
+  "label": "fork wave32 build, no switches",
+  "failed": false,
+  "prefill": {
+   "11000": {
+    "prompt_tokens": 7743,
+    "tok_s": 2376.2
+   },
+   "26000": {
+    "prompt_tokens": 18071,
+    "tok_s": 2697.0
+   }
+  },
+  "decode": {
+   "predicted_n": 384,
+   "tok_s": 160.0,
+   "draft_accepted": 248,
+   "draft_n": 405,
+   "answer_head": ""
+  }
+ },
+ "D": {
+  "label": "fork wave32 build + README switches",
+  "failed": false,
+  "prefill": {},
+  "decode": {
+   "predicted_n": 384,
+   "tok_s": 178.6,
+   "draft_accepted": 278,
+   "draft_n": 415,
+   "answer_head": ""
+  }
+ }
+}

@@ -1,0 +1,30 @@
+{
+ "tag": "B",
+ "label": "int8  single slot  ctx 1048576",
+ "kv": "int8",
+ "ctx": 1048576,
+ "prefill_arg": null,
+ "loaded": true,
+ "cache_max_tokens": 1048576,
+ "prompt_tokens": 1010196,
+ "wall_s": 425.99041390419006,
+ "timings": {
+  "cache_n": 0,
+  "prompt_n": 1010196,
+  "prompt_ms": 424913.7,
+  "prompt_per_token_ms": 0.421,
+  "prompt_per_second": 2377.4,
+  "predicted_n": 49,
+  "predicted_ms": 549.2,
+  "predicted_per_token_ms": 11.208,
+  "predicted_per_second": 89.2,
+  "draft_n": 48,
+  "draft_n_accepted": 32,
+  "at": 1796875511
+ },
+ "answer": "8427, 3915",
+ "needle_8427": true,
+ "needle_3915": true,
+ "chars": 5873717,
+ "ratio": 0.17135035292565473
+}

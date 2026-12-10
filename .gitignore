@@ -1,0 +1,11 @@
+# 忽略模型、引擎二进制、日志与本地配置
+*.gguf
+*.bin
+*.exe
+*.dll
+*.log
+*.bak-*
+__pycache__/
+*.pyc
+strata-batch-gsq.json
+cfg*.json

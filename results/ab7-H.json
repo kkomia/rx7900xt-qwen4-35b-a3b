@@ -1,0 +1,30 @@
+{
+ "tag": "H",
+ "label": "int8  single slot  ctx 524288 with a 500K prompt",
+ "kv": "int8",
+ "ctx": 524288,
+ "prefill_arg": null,
+ "loaded": true,
+ "cache_max_tokens": 524288,
+ "prompt_tokens": 504820,
+ "wall_s": 170.78287649154663,
+ "timings": {
+  "cache_n": 0,
+  "prompt_n": 504820,
+  "prompt_ms": 169929.1,
+  "prompt_per_token_ms": 0.337,
+  "prompt_per_second": 2970.8,
+  "predicted_n": 68,
+  "predicted_ms": 597.7,
+  "predicted_per_token_ms": 8.79,
+  "predicted_per_second": 113.8,
+  "draft_n": 63,
+  "draft_n_accepted": 46,
+  "at": 1796876666
+ },
+ "answer": "8427, 3915",
+ "needle_8427": true,
+ "needle_3915": true,
+ "chars": 2937023,
+ "ratio": 0.17135035292565473
+}
