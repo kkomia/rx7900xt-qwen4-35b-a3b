@@ -1,0 +1,1048 @@
+{
+ "test": "ab19: current q4lite 44-row hipBLASLt table (A) vs PR #9769 Qwen4 30-row table (B)",
+ "date": "2026-12-14",
+ "source": "https://github.com/Niko1221/Strata/pull/9769",
+ "machine": "RX 7900 XT 20 GB (gfx1100, wave32) / Ryzen 7 9800X3D / 48 GB DDR5 / Windows",
+ "method": "Each arm starts its own serve.server on ports 8181 (A) / 8182 (B) with the production 54-switch env; one discarded 16K warm-up; two score runs per prefills size with arm-identical prompts and distinct salts; six 2K-context decode calls; quality checks; non-finite scan. Run 1 order A,B; run 2 reversed B,A.",
+ "arms": {
+  "A": "gfx1100-q4lite-hipblaslt-100500.txt (44 rows)",
+  "B": "gfx1100-hipblaslt-100500-qwen4.txt (30 rows, PR #9769)"
+ },
+ "summary_two_rounds": {
+  "A": {
+   "prefill_tps": {
+    "4000": 3451.2,
+    "16000": 4308.1,
+    "64000": 4601.7
+   },
+   "decode_tps": 165.2,
+   "tuning_line": "prefill gemm: hipBLASLt tuning enabled (44 rows, gfx1100, version 100500)"
+  },
+  "B": {
+   "prefill_tps": {
+    "4000": 3740.7,
+    "16000": 4779.4,
+    "64000": 5269.2
+   },
+   "decode_tps": 168.7,
+   "tuning_line": "prefill gemm: hipBLASLt tuning enabled (30 rows, gfx1100, version 100500)"
+  },
+  "gains_pct": {
+   "4000": 8.4,
+   "16000": 10.9,
+   "64000": 14.5
+  },
+  "decode_gain_pct": 2.1
+ },
+ "runs": {
+  "run1_A_then_B": {
+   "A": {
+    "label": "current q4lite 44-row table",
+    "exe": "D:/models/Qwen4-35B-A3B/engine-wave32/strata.exe",
+    "extra_env": {},
+    "failed": false,
+    "prefill": [
+     {
+      "target": 4000,
+      "runs": [
+       {
+        "ok": true,
+        "wall": 0.9,
+        "tokens": 2827,
+        "out_tokens": 8,
+        "prompt_tps": 3333.3,
+        "decode_tps": 114.1,
+        "answer": "The user has given a long stream of"
+       },
+       {
+        "ok": true,
+        "wall": 0.9,
+        "tokens": 2843,
+        "out_tokens": 8,
+        "prompt_tps": 3546.7,
+        "decode_tps": 147.6,
+        "answer": "The user has sent a long stream of"
+       }
+      ],
+      "tokens": 2827,
+      "tps": 3440.0
+     },
+     {
+      "target": 16000,
+      "runs": [
+       {
+        "ok": true,
+        "wall": 2.7,
+        "tokens": 11126,
+        "out_tokens": 8,
+        "prompt_tps": 4261.7,
+        "decode_tps": 139.1,
+        "answer": "The user has sent an enormous wall of"
+       },
+       {
+        "ok": true,
+        "wall": 2.7,
+        "tokens": 11222,
+        "out_tokens": 8,
+        "prompt_tps": 4251.4,
+        "decode_tps": 99.9,
+        "answer": "The user has sent a long stream of"
+       }
+      ],
+      "tokens": 11126,
+      "tps": 4256.5
+     },
+     {
+      "target": 64000,
+      "runs": [
+       {
+        "ok": true,
+        "wall": 9.8,
+        "tokens": 44584,
+        "out_tokens": 8,
+        "prompt_tps": 4567.0,
+        "decode_tps": 136.8,
+        "answer": "The user has sent a long stream of"
+       },
+       {
+        "ok": true,
+        "wall": 10.1,
+        "tokens": 44628,
+        "out_tokens": 8,
+        "prompt_tps": 4485.1,
+        "decode_tps": 109.6,
+        "answer": "The user has sent an enormous block of"
+       }
+      ],
+      "tokens": 44584,
+      "tps": 4526.1
+     }
+    ],
+    "decode": [
+     {
+      "ok": true,
+      "wall": 2.1,
+      "tokens": 1460,
+      "out_tokens": 256,
+      "prompt_tps": 2361.7,
+      "decode_tps": 171.9,
+      "answer": "The user has given a long block of random Greek-letter words that look like ML/L"
+     },
+     {
+      "ok": true,
+      "wall": 1.9,
+      "tokens": 1470,
+      "out_tokens": 256,
+      "prompt_tps": 3006.1,
+      "decode_tps": 176.5,
+      "answer": "The user has given a long block of random Greek-letter tokens — essentially nois"
+     },
+     {
+      "ok": true,
+      "wall": 2.3,
+      "tokens": 1486,
+      "out_tokens": 256,
+      "prompt_tps": 2970.2,
+      "decode_tps": 148.4,
+      "answer": "The user has provided a long stream of seemingly random technical tokens — Greek"
+     },
+     {
+      "ok": true,
+      "wall": 1.9,
+      "tokens": 1468,
+      "out_tokens": 256,
+      "prompt_tps": 2828.5,
+      "decode_tps": 194.4,
+      "answer": "The user has given a long stream of Greek-letter tokens that look like a synthet"
+     },
+     {
+      "ok": true,
+      "wall": 2.1,
+      "tokens": 1470,
+      "out_tokens": 256,
+      "prompt_tps": 2725.3,
+      "decode_tps": 162.7,
+      "answer": "The user has given a long block of Greek-letter words that look like a token sou"
+     },
+     {
+      "ok": true,
+      "wall": 2.1,
+      "tokens": 1466,
+      "out_tokens": 256,
+      "prompt_tps": 3007.2,
+      "decode_tps": 164.1,
+      "answer": "The user has given a long block of Greek-letter words that appear to be random t"
+     }
+    ],
+    "quality": {
+     "math": "39117 × 23 = 391.",
+     "code": "int add(int a, int b) { return a + b; }The user wants exactly this C function an"
+    },
+    "health_s": 18.1,
+    "banner": [
+     "strata-vision: own tower (qwen3vl_merger, 27 layers, width 1152) loaded in 0.7 s, on the CPU, 16 threads",
+     "[strata] 2026-12-14 23:10:04 engine started: D:/models/Qwen4-35B-A3B/engine-wave32/strata.exe --serve --pack D:/models/Qwen4-35B-A3B/pack/gsq-iq3xxs --native D:/models/Qwen4-35B-A3B/gsq-iq3x",
+     "strata: gfx11 (RDNA3): 21 exact speed switches on by default (STRATA_GFX11_DEFAULTS=0 turns them off; a switch you set is kept): GDN_HEAD GDN_PP GDN_CONVL2 GDN_NOY CVEC_FUSE PF_PAD TOPK_REG_",
+     "strata: gfx11 (RDNA3): 11 matrix-core prompt & MoE switches on by default (STRATA_GFX11_WMMA_DEFAULTS=0 or STRATA_GFX11_DEFAULTS=0 turns them off; NAME=0 turns one off): HIP_WMMA PA_FAST SEL",
+     "strata: WARNING --prefill 12288: prompt chunks of 8192 tokens or more crashed the engine on Windows HIP (RX 7900 XTX: the commit charge jumped ~70 GB, exit code 0xC0000409, #1630); 7500 and ",
+     "strata generate: memory guard: limit 46.8 GiB (source: meminfo), current 12.8 GiB, reclaimable cache credited 0.0 GiB; available 34.0 GiB (MemAvailable 34.0 GiB), floor 2560 MiB",
+     "strata generate: PCIe probe: 28.3 GB/s host->device (best of 28.3 28.2 28.2 28.1) -> pcie_frac 0.15 (default 0.15)",
+     "strata generate: native pack: D:/models/Qwen4-35B-A3B/pack/gsq-iq3xxs experts (largest blob 1.49 MB), token embedding BF16 in mapped host memory (970 MiB, 1.1 s)",
+     "strata generate: 172 MiB of weights loaded from D:/models/Qwen4-35B-A3B/pack/gsq-iq3xxs in 0.2 s (392 canonical tensors skipped: served natively)",
+     "strata q8 inplace: eligible dense Q8_0 matrices packed in-place (+0 MiB VRAM)",
+     "native dense: blk.3.attn_k.weight is BF16 in the file: served as Q8_0 like its siblings (#4741)",
+     "native dense: blk.3.attn_v.weight is BF16 in the file: served as Q8_0 like its siblings (#4741)",
+     "native dense: blk.7.attn_k.weight is BF16 in the file: served as Q8_0 like its siblings (#4741)",
+     "native dense: blk.7.attn_v.weight is BF16 in the file: served as Q8_0 like its siblings (#4741)"
+    ],
+    "lm_notes": [],
+    "tuning_line": "prefill gemm: hipBLASLt tuning enabled (44 rows, gfx1100, version 100500)",
+    "decode_tps": 169.7,
+    "nonfinite": 0
+   },
+   "B": {
+    "label": "PR #9769 Qwen4 30-row table",
+    "exe": "D:/models/Qwen4-35B-A3B/engine-wave32/strata.exe",
+    "extra_env": {
+     "STRATA_HIPBLASLT_TUNING": "D:/models/Qwen4-35B-A3B/prefill-check/tuning-candidates/gfx1100-hipblaslt-100500-qwen4.txt"
+    },
+    "failed": false,
+    "prefill": [
+     {
+      "target": 4000,
+      "runs": [
+       {
+        "ok": true,
+        "wall": 0.8,
+        "tokens": 2827,
+        "out_tokens": 8,
+        "prompt_tps": 3735.0,
+        "decode_tps": 143.1,
+        "answer": "The user has given a long stream of"
+       },
+       {
+        "ok": true,
+        "wall": 0.8,
+        "tokens": 2843,
+        "out_tokens": 8,
+        "prompt_tps": 3912.7,
+        "decode_tps": 143.9,
+        "answer": "The user has sent a long stream of"
+       }
+      ],
+      "tokens": 2827,
+      "tps": 3823.8
+     },
+     {
+      "target": 16000,
+      "runs": [
+       {
+        "ok": true,
+        "wall": 2.4,
+        "tokens": 11126,
+        "out_tokens": 8,
+        "prompt_tps": 4703.6,
+        "decode_tps": 110.3,
+        "answer": "The user has sent a huge wall of"
+       },
+       {
+        "ok": true,
+        "wall": 2.4,
+        "tokens": 11222,
+        "out_tokens": 8,
+        "prompt_tps": 4788.4,
+        "decode_tps": 118.3,
+        "answer": "The user has sent a long stream of"
+       }
+      ],
+      "tokens": 11126,
+      "tps": 4746.0
+     },
+     {
+      "target": 64000,
+      "runs": [
+       {
+        "ok": true,
+        "wall": 8.4,
+        "tokens": 44584,
+        "out_tokens": 8,
+        "prompt_tps": 5392.8,
+        "decode_tps": 140.1,
+        "answer": "The user has sent a long stream of"
+       },
+       {
+        "ok": true,
+        "wall": 8.5,
+        "tokens": 44628,
+        "out_tokens": 8,
+        "prompt_tps": 5326.9,
+        "decode_tps": 115.9,
+        "answer": "The user has sent a long stream of"
+       }
+      ],
+      "tokens": 44584,
+      "tps": 5359.9
+     }
+    ],
+    "decode": [
+     {
+      "ok": true,
+      "wall": 2.0,
+      "tokens": 1460,
+      "out_tokens": 256,
+      "prompt_tps": 2783.6,
+      "decode_tps": 174.0,
+      "answer": "The user has given a long block of random Greek-letter words that look like ML/L"
+     },
+     {
+      "ok": true,
+      "wall": 2.0,
+      "tokens": 1470,
+      "out_tokens": 256,
+      "prompt_tps": 3346.2,
+      "decode_tps": 162.9,
+      "answer": "The user has given a long block of random Greek-letter tokens — essentially nois"
+     },
+     {
+      "ok": true,
+      "wall": 2.0,
+      "tokens": 1486,
+      "out_tokens": 256,
+      "prompt_tps": 3271.0,
+      "decode_tps": 165.2,
+      "answer": "The user has given a long stream of Greek-letter tokens with occasional English "
+     },
+     {
+      "ok": true,
+      "wall": 2.2,
+      "tokens": 1468,
+      "out_tokens": 256,
+      "prompt_tps": 3226.4,
+      "decode_tps": 150.5,
+      "answer": "The user has given a long stream of Greek-letter tokens that look like a synthet"
+     },
+     {
+      "ok": true,
+      "wall": 1.8,
+      "tokens": 1470,
+      "out_tokens": 256,
+      "prompt_tps": 3177.7,
+      "decode_tps": 194.2,
+      "answer": "The user has given a long block of random Greek-letter technical terms — essenti"
+     },
+     {
+      "ok": true,
+      "wall": 2.0,
+      "tokens": 1466,
+      "out_tokens": 256,
+      "prompt_tps": 3392.7,
+      "decode_tps": 162.0,
+      "answer": "The user has given a long block of Greek-letter words that appear to be randomly"
+     }
+    ],
+    "quality": {
+     "math": "39117 × 23 = 391.",
+     "code": "int add(int a, int b) { return a + b; }The user wants exactly this C function an"
+    },
+    "health_s": 18.1,
+    "banner": [
+     "strata-vision: own tower (qwen3vl_merger, 27 layers, width 1152) loaded in 0.6 s, on the CPU, 16 threads",
+     "[strata] 2026-12-14 23:11:29 engine started: D:/models/Qwen4-35B-A3B/engine-wave32/strata.exe --serve --pack D:/models/Qwen4-35B-A3B/pack/gsq-iq3xxs --native D:/models/Qwen4-35B-A3B/gsq-iq3x",
+     "strata: gfx11 (RDNA3): 21 exact speed switches on by default (STRATA_GFX11_DEFAULTS=0 turns them off; a switch you set is kept): GDN_HEAD GDN_PP GDN_CONVL2 GDN_NOY CVEC_FUSE PF_PAD TOPK_REG_",
+     "strata: gfx11 (RDNA3): 11 matrix-core prompt & MoE switches on by default (STRATA_GFX11_WMMA_DEFAULTS=0 or STRATA_GFX11_DEFAULTS=0 turns them off; NAME=0 turns one off): HIP_WMMA PA_FAST SEL",
+     "strata: WARNING --prefill 12288: prompt chunks of 8192 tokens or more crashed the engine on Windows HIP (RX 7900 XTX: the commit charge jumped ~70 GB, exit code 0xC0000409, #1630); 7500 and ",
+     "strata generate: memory guard: limit 46.8 GiB (source: meminfo), current 12.5 GiB, reclaimable cache credited 0.0 GiB; available 34.3 GiB (MemAvailable 34.3 GiB), floor 2560 MiB",
+     "strata generate: PCIe probe: 28.2 GB/s host->device (best of 28.1 27.5 27.6 28.2) -> pcie_frac 0.15 (default 0.15)",
+     "strata generate: native pack: D:/models/Qwen4-35B-A3B/pack/gsq-iq3xxs experts (largest blob 1.49 MB), token embedding BF16 in mapped host memory (970 MiB, 1.1 s)",
+     "strata generate: 172 MiB of weights loaded from D:/models/Qwen4-35B-A3B/pack/gsq-iq3xxs in 0.1 s (392 canonical tensors skipped: served natively)",
+     "strata q8 inplace: eligible dense Q8_0 matrices packed in-place (+0 MiB VRAM)",
+     "native dense: blk.3.attn_k.weight is BF16 in the file: served as Q8_0 like its siblings (#4741)",
+     "native dense: blk.3.attn_v.weight is BF16 in the file: served as Q8_0 like its siblings (#4741)",
+     "native dense: blk.7.attn_k.weight is BF16 in the file: served as Q8_0 like its siblings (#4741)",
+     "native dense: blk.7.attn_v.weight is BF16 in the file: served as Q8_0 like its siblings (#4741)"
+    ],
+    "lm_notes": [],
+    "tuning_line": "prefill gemm: hipBLASLt tuning enabled (30 rows, gfx1100, version 100500)",
+    "decode_tps": 168.1,
+    "nonfinite": 0
+   }
+  },
+  "run2_B_then_A": {
+   "B": {
+    "label": "PR #9769 Qwen4 30-row table",
+    "exe": "D:/models/Qwen4-35B-A3B/engine-wave32/strata.exe",
+    "extra_env": {
+     "STRATA_HIPBLASLT_TUNING": "D:/models/Qwen4-35B-A3B/prefill-check/tuning-candidates/gfx1100-hipblaslt-100500-qwen4.txt"
+    },
+    "failed": false,
+    "prefill": [
+     {
+      "target": 4000,
+      "runs": [
+       {
+        "ok": true,
+        "wall": 0.9,
+        "tokens": 2827,
+        "out_tokens": 8,
+        "prompt_tps": 3398.7,
+        "decode_tps": 132.7,
+        "answer": "The user has given a long sequence of"
+       },
+       {
+        "ok": true,
+        "wall": 0.8,
+        "tokens": 2843,
+        "out_tokens": 8,
+        "prompt_tps": 3916.5,
+        "decode_tps": 147.1,
+        "answer": "The user has sent a long stream of"
+       }
+      ],
+      "tokens": 2827,
+      "tps": 3657.6
+     },
+     {
+      "target": 16000,
+      "runs": [
+       {
+        "ok": true,
+        "wall": 2.4,
+        "tokens": 11126,
+        "out_tokens": 8,
+        "prompt_tps": 4817.7,
+        "decode_tps": 109.9,
+        "answer": "The user has sent a huge wall of"
+       },
+       {
+        "ok": true,
+        "wall": 2.4,
+        "tokens": 11222,
+        "out_tokens": 8,
+        "prompt_tps": 4808.1,
+        "decode_tps": 118.2,
+        "answer": "The user has sent a long stream of"
+       }
+      ],
+      "tokens": 11126,
+      "tps": 4812.9
+     },
+     {
+      "target": 64000,
+      "runs": [
+       {
+        "ok": true,
+        "wall": 8.7,
+        "tokens": 44584,
+        "out_tokens": 8,
+        "prompt_tps": 5206.3,
+        "decode_tps": 137.2,
+        "answer": "The user has sent a long stream of"
+       },
+       {
+        "ok": true,
+        "wall": 8.8,
+        "tokens": 44628,
+        "out_tokens": 8,
+        "prompt_tps": 5150.6,
+        "decode_tps": 114.9,
+        "answer": "The user has sent a long stream of"
+       }
+      ],
+      "tokens": 44584,
+      "tps": 5178.5
+     }
+    ],
+    "decode": [
+     {
+      "ok": true,
+      "wall": 2.0,
+      "tokens": 1460,
+      "out_tokens": 256,
+      "prompt_tps": 2687.8,
+      "decode_tps": 180.0,
+      "answer": "The user has given a long block of random Greek-letter words that look like ML/L"
+     },
+     {
+      "ok": true,
+      "wall": 1.9,
+      "tokens": 1470,
+      "out_tokens": 256,
+      "prompt_tps": 3331.1,
+      "decode_tps": 176.6,
+      "answer": "The user has given a long block of random Greek-letter words mixed with technica"
+     },
+     {
+      "ok": true,
+      "wall": 2.2,
+      "tokens": 1486,
+      "out_tokens": 256,
+      "prompt_tps": 3189.5,
+      "decode_tps": 149.8,
+      "answer": "The user has given a long stream of seemingly random technical tokens — Greek le"
+     },
+     {
+      "ok": true,
+      "wall": 2.1,
+      "tokens": 1468,
+      "out_tokens": 256,
+      "prompt_tps": 3175.4,
+      "decode_tps": 160.5,
+      "answer": "The user has given a long stream of Greek-letter tokens that look like a synthet"
+     },
+     {
+      "ok": true,
+      "wall": 2.0,
+      "tokens": 1470,
+      "out_tokens": 256,
+      "prompt_tps": 3085.0,
+      "decode_tps": 164.9,
+      "answer": "The user has given a long block of random Greek-letter technical terms — essenti"
+     },
+     {
+      "ok": true,
+      "wall": 1.8,
+      "tokens": 1466,
+      "out_tokens": 256,
+      "prompt_tps": 3289.9,
+      "decode_tps": 183.8,
+      "answer": "The user has given a long block of pseudo-technical text — a random sequence of "
+     }
+    ],
+    "quality": {
+     "math": "39117 × 23 = 391.",
+     "code": "int add(int a, int b) { return a + b; }The user wants exactly this C function an"
+    },
+    "health_s": 18.1,
+    "banner": [
+     "strata-vision: own tower (qwen3vl_merger, 27 layers, width 1152) loaded in 0.6 s, on the CPU, 16 threads",
+     "[strata] 2026-12-14 23:11:29 engine started: D:/models/Qwen4-35B-A3B/engine-wave32/strata.exe --serve --pack D:/models/Qwen4-35B-A3B/pack/gsq-iq3xxs --native D:/models/Qwen4-35B-A3B/gsq-iq3x",
+     "strata: gfx11 (RDNA3): 21 exact speed switches on by default (STRATA_GFX11_DEFAULTS=0 turns them off; a switch you set is kept): GDN_HEAD GDN_PP GDN_CONVL2 GDN_NOY CVEC_FUSE PF_PAD TOPK_REG_",
+     "strata: gfx11 (RDNA3): 11 matrix-core prompt & MoE switches on by default (STRATA_GFX11_WMMA_DEFAULTS=0 or STRATA_GFX11_DEFAULTS=0 turns them off; NAME=0 turns one off): HIP_WMMA PA_FAST SEL",
+     "strata: WARNING --prefill 12288: prompt chunks of 8192 tokens or more crashed the engine on Windows HIP (RX 7900 XTX: the commit charge jumped ~70 GB, exit code 0xC0000409, #1630); 7500 and ",
+     "strata generate: memory guard: limit 46.8 GiB (source: meminfo), current 12.5 GiB, reclaimable cache credited 0.0 GiB; available 34.3 GiB (MemAvailable 34.3 GiB), floor 2560 MiB",
+     "strata generate: PCIe probe: 28.2 GB/s host->device (best of 28.1 27.5 27.6 28.2) -> pcie_frac 0.15 (default 0.15)",
+     "strata generate: native pack: D:/models/Qwen4-35B-A3B/pack/gsq-iq3xxs experts (largest blob 1.49 MB), token embedding BF16 in mapped host memory (970 MiB, 1.1 s)",
+     "strata generate: 172 MiB of weights loaded from D:/models/Qwen4-35B-A3B/pack/gsq-iq3xxs in 0.1 s (392 canonical tensors skipped: served natively)",
+     "strata q8 inplace: eligible dense Q8_0 matrices packed in-place (+0 MiB VRAM)",
+     "native dense: blk.3.attn_k.weight is BF16 in the file: served as Q8_0 like its siblings (#4741)",
+     "native dense: blk.3.attn_v.weight is BF16 in the file: served as Q8_0 like its siblings (#4741)",
+     "native dense: blk.7.attn_k.weight is BF16 in the file: served as Q8_0 like its siblings (#4741)",
+     "native dense: blk.7.attn_v.weight is BF16 in the file: served as Q8_0 like its siblings (#4741)"
+    ],
+    "lm_notes": [],
+    "tuning_line": "prefill gemm: hipBLASLt tuning enabled (30 rows, gfx1100, version 100500)",
+    "decode_tps": 169.3,
+    "nonfinite": 0
+   },
+   "A": {
+    "label": "current q4lite 44-row table",
+    "exe": "D:/models/Qwen4-35B-A3B/engine-wave32/strata.exe",
+    "extra_env": {},
+    "failed": false,
+    "prefill": [
+     {
+      "target": 4000,
+      "runs": [
+       {
+        "ok": true,
+        "wall": 0.9,
+        "tokens": 2827,
+        "out_tokens": 8,
+        "prompt_tps": 3361.5,
+        "decode_tps": 112.7,
+        "answer": "The user has given a long stream of"
+       },
+       {
+        "ok": true,
+        "wall": 0.9,
+        "tokens": 2843,
+        "out_tokens": 8,
+        "prompt_tps": 3563.1,
+        "decode_tps": 149.8,
+        "answer": "The user has sent a long stream of"
+       }
+      ],
+      "tokens": 2827,
+      "tps": 3462.3
+     },
+     {
+      "target": 16000,
+      "runs": [
+       {
+        "ok": true,
+        "wall": 2.6,
+        "tokens": 11126,
+        "out_tokens": 8,
+        "prompt_tps": 4382.6,
+        "decode_tps": 113.2,
+        "answer": "The user has sent an enormous wall of"
+       },
+       {
+        "ok": true,
+        "wall": 2.7,
+        "tokens": 11222,
+        "out_tokens": 8,
+        "prompt_tps": 4337.0,
+        "decode_tps": 119.0,
+        "answer": "The user has sent a long stream of"
+       }
+      ],
+      "tokens": 11126,
+      "tps": 4359.8
+     },
+     {
+      "target": 64000,
+      "runs": [
+       {
+        "ok": true,
+        "wall": 9.6,
+        "tokens": 44584,
+        "out_tokens": 8,
+        "prompt_tps": 4699.6,
+        "decode_tps": 139.6,
+        "answer": "The user has sent a long stream of"
+       },
+       {
+        "ok": true,
+        "wall": 9.7,
+        "tokens": 44628,
+        "out_tokens": 8,
+        "prompt_tps": 4655.0,
+        "decode_tps": 113.0,
+        "answer": "The user has sent an enormous block of"
+       }
+      ],
+      "tokens": 44584,
+      "tps": 4677.3
+     }
+    ],
+    "decode": [
+     {
+      "ok": true,
+      "wall": 2.1,
+      "tokens": 1460,
+      "out_tokens": 256,
+      "prompt_tps": 2506.9,
+      "decode_tps": 168.6,
+      "answer": "The user has given a long block of pseudo-technical jargon words — Greek letters"
+     },
+     {
+      "ok": true,
+      "wall": 2.1,
+      "tokens": 1470,
+      "out_tokens": 256,
+      "prompt_tps": 2977.5,
+      "decode_tps": 160.5,
+      "answer": "The user has given a long block of random Greek-letter tokens — essentially nois"
+     },
+     {
+      "ok": true,
+      "wall": 2.1,
+      "tokens": 1486,
+      "out_tokens": 256,
+      "prompt_tps": 3002.6,
+      "decode_tps": 161.9,
+      "answer": "The user has given a long block of seemingly random technical words — Greek lett"
+     },
+     {
+      "ok": true,
+      "wall": 2.1,
+      "tokens": 1468,
+      "out_tokens": 256,
+      "prompt_tps": 2809.0,
+      "decode_tps": 162.3,
+      "answer": "The user has given a long stream of Greek letters and ML-systems vocabulary word"
+     },
+     {
+      "ok": true,
+      "wall": 2.1,
+      "tokens": 1470,
+      "out_tokens": 256,
+      "prompt_tps": 2850.5,
+      "decode_tps": 165.7,
+      "answer": "The user has given a long block of random Greek-letter technical terms — essenti"
+     },
+     {
+      "ok": true,
+      "wall": 2.3,
+      "tokens": 1466,
+      "out_tokens": 256,
+      "prompt_tps": 3005.3,
+      "decode_tps": 145.2,
+      "answer": "The user has given a long block of Greek-letter tokens — essentially random word"
+     }
+    ],
+    "quality": {
+     "math": "39117 × 23 = 391.",
+     "code": "int add(int a, int b) { return a + b; }The user wants exactly this C function an"
+    },
+    "health_s": 18.1,
+    "banner": [
+     "strata-vision: own tower (qwen3vl_merger, 27 layers, width 1152) loaded in 0.7 s, on the CPU, 16 threads",
+     "[strata] 2026-12-14 23:10:04 engine started: D:/models/Qwen4-35B-A3B/engine-wave32/strata.exe --serve --pack D:/models/Qwen4-35B-A3B/pack/gsq-iq3xxs --native D:/models/Qwen4-35B-A3B/gsq-iq3x",
+     "strata: gfx11 (RDNA3): 21 exact speed switches on by default (STRATA_GFX11_DEFAULTS=0 turns them off; a switch you set is kept): GDN_HEAD GDN_PP GDN_CONVL2 GDN_NOY CVEC_FUSE PF_PAD TOPK_REG_",
+     "strata: gfx11 (RDNA3): 11 matrix-core prompt & MoE switches on by default (STRATA_GFX11_WMMA_DEFAULTS=0 or STRATA_GFX11_DEFAULTS=0 turns them off; NAME=0 turns one off): HIP_WMMA PA_FAST SEL",
+     "strata: WARNING --prefill 12288: prompt chunks of 8192 tokens or more crashed the engine on Windows HIP (RX 7900 XTX: the commit charge jumped ~70 GB, exit code 0xC0000409, #1630); 7500 and ",
+     "strata generate: memory guard: limit 46.8 GiB (source: meminfo), current 12.8 GiB, reclaimable cache credited 0.0 GiB; available 34.0 GiB (MemAvailable 34.0 GiB), floor 2560 MiB",
+     "strata generate: PCIe probe: 28.3 GB/s host->device (best of 28.3 28.2 28.2 28.1) -> pcie_frac 0.15 (default 0.15)",
+     "strata generate: native pack: D:/models/Qwen4-35B-A3B/pack/gsq-iq3xxs experts (largest blob 1.49 MB), token embedding BF16 in mapped host memory (970 MiB, 1.1 s)",
+     "strata generate: 172 MiB of weights loaded from D:/models/Qwen4-35B-A3B/pack/gsq-iq3xxs in 0.2 s (392 canonical tensors skipped: served natively)",
+     "strata q8 inplace: eligible dense Q8_0 matrices packed in-place (+0 MiB VRAM)",
+     "native dense: blk.3.attn_k.weight is BF16 in the file: served as Q8_0 like its siblings (#4741)",
+     "native dense: blk.3.attn_v.weight is BF16 in the file: served as Q8_0 like its siblings (#4741)",
+     "native dense: blk.7.attn_k.weight is BF16 in the file: served as Q8_0 like its siblings (#4741)",
+     "native dense: blk.7.attn_v.weight is BF16 in the file: served as Q8_0 like its siblings (#4741)"
+    ],
+    "lm_notes": [],
+    "tuning_line": "prefill gemm: hipBLASLt tuning enabled (44 rows, gfx1100, version 100500)",
+    "decode_tps": 160.7,
+    "nonfinite": 0
+   }
+  }
+ },
+ "candidate_C_hybrid": {
+  "label": "B + the 8 current t=2048 rows (38 rows)",
+  "run3_C_then_B": {
+   "C": {
+    "label": "B + 8 current t=2048 rows",
+    "exe": "D:/models/Qwen4-35B-A3B/engine-wave32/strata.exe",
+    "extra_env": {
+     "STRATA_HIPBLASLT_TUNING": "D:/models/Qwen4-35B-A3B/prefill-check/tuning-candidates/gfx1100-hipblaslt-100500-hybrid.txt"
+    },
+    "failed": false,
+    "prefill": [
+     {
+      "target": 4000,
+      "runs": [
+       {
+        "ok": true,
+        "wall": 0.8,
+        "tokens": 2827,
+        "out_tokens": 8,
+        "prompt_tps": 3651.5,
+        "decode_tps": 142.1,
+        "answer": "The user has given a long stream of"
+       },
+       {
+        "ok": true,
+        "wall": 0.8,
+        "tokens": 2843,
+        "out_tokens": 8,
+        "prompt_tps": 3934.4,
+        "decode_tps": 143.9,
+        "answer": "The user has sent a long stream of"
+       }
+      ],
+      "tokens": 2827,
+      "tps": 3792.9
+     },
+     {
+      "target": 16000,
+      "runs": [
+       {
+        "ok": true,
+        "wall": 2.4,
+        "tokens": 11126,
+        "out_tokens": 8,
+        "prompt_tps": 4841.4,
+        "decode_tps": 143.4,
+        "answer": "The user has sent a huge block of"
+       },
+       {
+        "ok": true,
+        "wall": 2.4,
+        "tokens": 11222,
+        "out_tokens": 8,
+        "prompt_tps": 4790.6,
+        "decode_tps": 116.8,
+        "answer": "The user has sent a long stream of"
+       }
+      ],
+      "tokens": 11126,
+      "tps": 4816.0
+     },
+     {
+      "target": 64000,
+      "runs": [
+       {
+        "ok": true,
+        "wall": 8.7,
+        "tokens": 44584,
+        "out_tokens": 8,
+        "prompt_tps": 5202.5,
+        "decode_tps": 131.6,
+        "answer": "The user has sent a long stream of"
+       },
+       {
+        "ok": true,
+        "wall": 8.8,
+        "tokens": 44628,
+        "out_tokens": 8,
+        "prompt_tps": 5099.2,
+        "decode_tps": 110.0,
+        "answer": "The user has sent a long stream of"
+       }
+      ],
+      "tokens": 44584,
+      "tps": 5150.9
+     }
+    ],
+    "decode": [
+     {
+      "ok": true,
+      "wall": 2.2,
+      "tokens": 1460,
+      "out_tokens": 256,
+      "prompt_tps": 2531.6,
+      "decode_tps": 153.8,
+      "answer": "The user has given a long block of random Greek-letter words that look like ML/L"
+     },
+     {
+      "ok": true,
+      "wall": 2.1,
+      "tokens": 1470,
+      "out_tokens": 256,
+      "prompt_tps": 3245.0,
+      "decode_tps": 154.5,
+      "answer": "The user has given a long block of random Greek-letter tokens — essentially nois"
+     },
+     {
+      "ok": true,
+      "wall": 2.3,
+      "tokens": 1486,
+      "out_tokens": 256,
+      "prompt_tps": 3205.3,
+      "decode_tps": 143.5,
+      "answer": "The user has provided a long stream of seemingly random technical tokens — Greek"
+     },
+     {
+      "ok": true,
+      "wall": 2.0,
+      "tokens": 1468,
+      "out_tokens": 256,
+      "prompt_tps": 3057.7,
+      "decode_tps": 168.9,
+      "answer": "The user has given a long block of pseudo-technical jargon words — Greek letters"
+     },
+     {
+      "ok": true,
+      "wall": 2.1,
+      "tokens": 1470,
+      "out_tokens": 256,
+      "prompt_tps": 2918.4,
+      "decode_tps": 160.9,
+      "answer": "The user has given a long block of random Greek-letter technical words — essenti"
+     },
+     {
+      "ok": true,
+      "wall": 2.1,
+      "tokens": 1466,
+      "out_tokens": 256,
+      "prompt_tps": 3124.5,
+      "decode_tps": 157.0,
+      "answer": "The user has given a long block of seemingly random Greek-letter tokens — it loo"
+     }
+    ],
+    "quality": {
+     "math": "39117 × 23 = 391.",
+     "code": "int add(int a, int b) { return a + b; }The user wants exactly this C function an"
+    },
+    "health_s": 18.2,
+    "banner": [
+     "strata-vision: own tower (qwen3vl_merger, 27 layers, width 1152) loaded in 0.5 s, on the CPU, 16 threads",
+     "[strata] 2026-12-14 23:15:57 engine started: D:/models/Qwen4-35B-A3B/engine-wave32/strata.exe --serve --pack D:/models/Qwen4-35B-A3B/pack/gsq-iq3xxs --native D:/models/Qwen4-35B-A3B/gsq-iq3x",
+     "strata: gfx11 (RDNA3): 21 exact speed switches on by default (STRATA_GFX11_DEFAULTS=0 turns them off; a switch you set is kept): GDN_HEAD GDN_PP GDN_CONVL2 GDN_NOY CVEC_FUSE PF_PAD TOPK_REG_",
+     "strata: gfx11 (RDNA3): 11 matrix-core prompt & MoE switches on by default (STRATA_GFX11_WMMA_DEFAULTS=0 or STRATA_GFX11_DEFAULTS=0 turns them off; NAME=0 turns one off): HIP_WMMA PA_FAST SEL",
+     "strata: WARNING --prefill 12288: prompt chunks of 8192 tokens or more crashed the engine on Windows HIP (RX 7900 XTX: the commit charge jumped ~70 GB, exit code 0xC0000409, #1630); 7500 and ",
+     "strata generate: memory guard: limit 46.8 GiB (source: meminfo), current 12.0 GiB, reclaimable cache credited 0.0 GiB; available 34.9 GiB (MemAvailable 34.9 GiB), floor 2560 MiB",
+     "strata generate: PCIe probe: 28.2 GB/s host->device (best of 28.0 28.0 28.2 28.2) -> pcie_frac 0.15 (default 0.15)",
+     "strata generate: native pack: D:/models/Qwen4-35B-A3B/pack/gsq-iq3xxs experts (largest blob 1.49 MB), token embedding BF16 in mapped host memory (970 MiB, 1.1 s)",
+     "strata generate: 172 MiB of weights loaded from D:/models/Qwen4-35B-A3B/pack/gsq-iq3xxs in 0.1 s (392 canonical tensors skipped: served natively)",
+     "strata q8 inplace: eligible dense Q8_0 matrices packed in-place (+0 MiB VRAM)",
+     "native dense: blk.3.attn_k.weight is BF16 in the file: served as Q8_0 like its siblings (#4741)",
+     "native dense: blk.3.attn_v.weight is BF16 in the file: served as Q8_0 like its siblings (#4741)",
+     "native dense: blk.7.attn_k.weight is BF16 in the file: served as Q8_0 like its siblings (#4741)",
+     "native dense: blk.7.attn_v.weight is BF16 in the file: served as Q8_0 like its siblings (#4741)"
+    ],
+    "lm_notes": [],
+    "tuning_line": "prefill gemm: hipBLASLt tuning enabled (38 rows, gfx1100, version 100500)",
+    "decode_tps": 156.4,
+    "nonfinite": 0
+   },
+   "B": {
+    "label": "PR #9769 Qwen4 30-row table",
+    "exe": "D:/models/Qwen4-35B-A3B/engine-wave32/strata.exe",
+    "extra_env": {
+     "STRATA_HIPBLASLT_TUNING": "D:/models/Qwen4-35B-A3B/prefill-check/tuning-candidates/gfx1100-hipblaslt-100500-qwen4.txt"
+    },
+    "failed": false,
+    "prefill": [
+     {
+      "target": 4000,
+      "runs": [
+       {
+        "ok": true,
+        "wall": 0.8,
+        "tokens": 2827,
+        "out_tokens": 8,
+        "prompt_tps": 3679.6,
+        "decode_tps": 143.1,
+        "answer": "The user has given a long stream of"
+       },
+       {
+        "ok": true,
+        "wall": 0.8,
+        "tokens": 2843,
+        "out_tokens": 8,
+        "prompt_tps": 3904.1,
+        "decode_tps": 144.9,
+        "answer": "The user has sent a long stream of"
+       }
+      ],
+      "tokens": 2827,
+      "tps": 3791.8
+     },
+     {
+      "target": 16000,
+      "runs": [
+       {
+        "ok": true,
+        "wall": 2.5,
+        "tokens": 11126,
+        "out_tokens": 8,
+        "prompt_tps": 4733.1,
+        "decode_tps": 111.3,
+        "answer": "The user has sent an enormous wall of"
+       },
+       {
+        "ok": true,
+        "wall": 2.4,
+        "tokens": 11222,
+        "out_tokens": 8,
+        "prompt_tps": 4747.8,
+        "decode_tps": 116.6,
+        "answer": "The user has sent a long stream of"
+       }
+      ],
+      "tokens": 11126,
+      "tps": 4740.5
+     },
+     {
+      "target": 64000,
+      "runs": [
+       {
+        "ok": true,
+        "wall": 8.7,
+        "tokens": 44584,
+        "out_tokens": 8,
+        "prompt_tps": 5214.1,
+        "decode_tps": 136.8,
+        "answer": "The user has sent a long stream of"
+       },
+       {
+        "ok": true,
+        "wall": 8.8,
+        "tokens": 44628,
+        "out_tokens": 8,
+        "prompt_tps": 5138.0,
+        "decode_tps": 109.7,
+        "answer": "The user has sent an enormous block of"
+       }
+      ],
+      "tokens": 44584,
+      "tps": 5176.1
+     }
+    ],
+    "decode": [
+     {
+      "ok": true,
+      "wall": 2.1,
+      "tokens": 1460,
+      "out_tokens": 256,
+      "prompt_tps": 2593.7,
+      "decode_tps": 165.0,
+      "answer": "The user has given a long block of random Greek-letter words repeated many times"
+     },
+     {
+      "ok": true,
+      "wall": 2.1,
+      "tokens": 1470,
+      "out_tokens": 256,
+      "prompt_tps": 3236.5,
+      "decode_tps": 161.1,
+      "answer": "The user has given a long block of random Greek-letter tokens — essentially gibb"
+     },
+     {
+      "ok": true,
+      "wall": 2.0,
+      "tokens": 1486,
+      "out_tokens": 256,
+      "prompt_tps": 3255.2,
+      "decode_tps": 165.0,
+      "answer": "The user has given a long block of seemingly random Greek-letter tokens, framed "
+     },
+     {
+      "ok": true,
+      "wall": 2.2,
+      "tokens": 1468,
+      "out_tokens": 256,
+      "prompt_tps": 3160.4,
+      "decode_tps": 149.0,
+      "answer": "The user has given a long stream of Greek letters and English technical terms — "
+     },
+     {
+      "ok": true,
+      "wall": 1.9,
+      "tokens": 1470,
+      "out_tokens": 256,
+      "prompt_tps": 3103.9,
+      "decode_tps": 175.5,
+      "answer": "The user has given a long block of Greek-letter words that look like a token sou"
+     },
+     {
+      "ok": true,
+      "wall": 2.1,
+      "tokens": 1466,
+      "out_tokens": 256,
+      "prompt_tps": 3215.6,
+      "decode_tps": 154.8,
+      "answer": "The user has given a long block of seemingly random Greek-letter tokens — it loo"
+     }
+    ],
+    "quality": {
+     "math": "39117 × 23 = 391.",
+     "code": "int add(int a, int b) { return a + b; }The user wants exactly this C function an"
+    },
+    "health_s": 18.1,
+    "banner": [
+     "strata-vision: own tower (qwen3vl_merger, 27 layers, width 1152) loaded in 0.6 s, on the CPU, 16 threads",
+     "[strata] 2026-12-14 23:11:29 engine started: D:/models/Qwen4-35B-A3B/engine-wave32/strata.exe --serve --pack D:/models/Qwen4-35B-A3B/pack/gsq-iq3xxs --native D:/models/Qwen4-35B-A3B/gsq-iq3x",
+     "strata: gfx11 (RDNA3): 21 exact speed switches on by default (STRATA_GFX11_DEFAULTS=0 turns them off; a switch you set is kept): GDN_HEAD GDN_PP GDN_CONVL2 GDN_NOY CVEC_FUSE PF_PAD TOPK_REG_",
+     "strata: gfx11 (RDNA3): 11 matrix-core prompt & MoE switches on by default (STRATA_GFX11_WMMA_DEFAULTS=0 or STRATA_GFX11_DEFAULTS=0 turns them off; NAME=0 turns one off): HIP_WMMA PA_FAST SEL",
+     "strata: WARNING --prefill 12288: prompt chunks of 8192 tokens or more crashed the engine on Windows HIP (RX 7900 XTX: the commit charge jumped ~70 GB, exit code 0xC0000409, #1630); 7500 and ",
+     "strata generate: memory guard: limit 46.8 GiB (source: meminfo), current 12.5 GiB, reclaimable cache credited 0.0 GiB; available 34.3 GiB (MemAvailable 34.3 GiB), floor 2560 MiB",
+     "strata generate: PCIe probe: 28.2 GB/s host->device (best of 28.1 27.5 27.6 28.2) -> pcie_frac 0.15 (default 0.15)",
+     "strata generate: native pack: D:/models/Qwen4-35B-A3B/pack/gsq-iq3xxs experts (largest blob 1.49 MB), token embedding BF16 in mapped host memory (970 MiB, 1.1 s)",
+     "strata generate: 172 MiB of weights loaded from D:/models/Qwen4-35B-A3B/pack/gsq-iq3xxs in 0.1 s (392 canonical tensors skipped: served natively)",
+     "strata q8 inplace: eligible dense Q8_0 matrices packed in-place (+0 MiB VRAM)",
+     "native dense: blk.3.attn_k.weight is BF16 in the file: served as Q8_0 like its siblings (#4741)",
+     "native dense: blk.3.attn_v.weight is BF16 in the file: served as Q8_0 like its siblings (#4741)",
+     "native dense: blk.7.attn_k.weight is BF16 in the file: served as Q8_0 like its siblings (#4741)",
+     "native dense: blk.7.attn_v.weight is BF16 in the file: served as Q8_0 like its siblings (#4741)"
+    ],
+    "lm_notes": [],
+    "tuning_line": "prefill gemm: hipBLASLt tuning enabled (30 rows, gfx1100, version 100500)",
+    "decode_tps": 161.7,
+    "nonfinite": 0
+   }
+  },
+  "note": "No consistent prefill gain over B; not adopted."
+ },
+ "notes": [
+  "Two-run mean prefill gain B vs A: +8.4% / +10.9% / +14.5% at 4K / 16K / 64K.",
+  "Decode moved +2.1% in this A/B and is treated as neutral/noise; hipBLASLt tuning is on the prefill GEMM path.",
+  "Both arms: 0 non-finite lines, both short quality answers identical.",
+  "Tuning ids are bound to hipBLASLt version 100500 and this build; retune after changing library or GPU.",
+  "Source PR was open at test time; table copied from the PR diff and stored in config/tuning/."
+ ]
+}

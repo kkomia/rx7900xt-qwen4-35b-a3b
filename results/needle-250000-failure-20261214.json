@@ -1,0 +1,23 @@
+{
+ "date": "2026-12-14",
+ "config": "b9369a90 + 54 switches + PR #9769 Qwen4 hipBLASLt table; int8 KV; 524288 context",
+ "target_tokens": 250000,
+ "prompt_tokens": 222433,
+ "wall_s": 47,
+ "http": 503,
+ "engine_error": "prefill copy_i32: unspecified launch failure",
+ "after": {
+  "next_small_request_wall_s": 13.8,
+  "next_small_request_decode_tps": 178.2,
+  "verify_decode_tps": 176.9,
+  "verify_drafts": "238/370",
+  "verify_vision": "Red, Green, Blue, Yellow",
+  "needle_64000": {
+   "prompt_tokens": 57163,
+   "engine_prompt_tps": 5105.7,
+   "engine_decode_tps": 187.7,
+   "both_needles": true
+  }
+ },
+ "note": "Known pre-existing intermittent fault: the old 44-row table / older engine also showed it in 2 of 5 runs. Root cause unresolved; not attributed to the new tuning table."
+}

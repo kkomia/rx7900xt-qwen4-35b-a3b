@@ -1,0 +1,12 @@
+{
+ "target_tokens": 64000,
+ "prompt_tokens": 57163,
+ "completion_tokens": 52,
+ "wall_s": 11.5,
+ "engine_prompt_tps": 5105.7,
+ "engine_decode_tps": 187.7,
+ "draft_accepted": 35,
+ "draft_n": 47,
+ "answer": "8427, 3915\n[reasoning] The text states: \"The maintenance passcode for the Zephyr archive is 8427.\" and \"The passcode for",
+ "both_needles": true
+}

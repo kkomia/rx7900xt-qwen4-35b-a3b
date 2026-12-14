@@ -113,7 +113,7 @@ SSE 流式 + `stream_options.include_usage`；每次请求生成唯一 prompt（
 - prefill ±2%、TTFT ±3%；引擎日志 non-finite 0 行；专家缓存 9831 槽 / 11.20 GiB，显存空闲 2659 MiB
 - `_verify_service.py`：代码 prompt decode 193.2 tok/s（草稿 249/355），四色视觉题答对
 
-### 6.3 hipBLASLt 调优表（2026-12-14，`prefill-check/ab17.py`）
+### 6.3 hipBLASLt 调优表（2026-12-14 上午，`prefill-check/ab17.py`；当日下午已被 6.5 替换）
 
 引擎默认读 `tuning/gfx1100-hipblaslt-100500.txt`（32 行）。只改 `STRATA_HIPBLASLT_TUNING` 指向不同的表，其余配置（含 53 个开关、`--spec 4`、int8、524288）不变。每档 2 次计分。
 
@@ -126,7 +126,7 @@ SSE 流式 + `stream_options.include_usage`；每次请求生成唯一 prompt（
 - B 相对 A：+20.9% / +20.9% / +21.9%，三档一致；decode 不变
 - C 相对 A：+9.0% / +0.6% / +0.1%，长 prompt 无收益。该表在上游是为 ROCm 10.2 **正式库**调的，与本机引擎自带库不匹配
 - 三个臂的两道确定性题（`17×23`、指定 C 函数）输出逐字相同；non-finite 0 行
-- 现役配置采用 B（2026-12-14 09:31 写入，环境开关 53 → 54）。正式服务 16K 复测 3819.9 / 4174.0 tok/s
+- 当时采用 B（2026-12-14 09:31 写入，环境开关 53 → 54）。正式服务 16K 复测 3819.9 / 4174.0 tok/s。当日晚现役换成 6.5 的 PR #9769 30 行表
 - solution id 与 hipBLASLt 构建绑定，引擎只校验版本号 `100500`；换库或换卡需用 `terminal/tools/hip/tune_hipblaslt.cpp` 重调
 
 ### 6.4 引擎版本 A/B：fork `af94433` → `b9369a90`（2026-12-14，`prefill-check/ab18.py`）
@@ -148,9 +148,33 @@ fork 的 `q4-turbo-gfx1100` 头从 `af944334`（12-09 15:18）推进到 `b9369a9
 - 三个新开关单独或叠加都没有收益（与 NEW 差 ±0.7% 内），因此不进配置。`STRATA_LM_HIP` 依赖 MMQ 计划里的层，本机构建没有 llama.cpp MMQ prompt kernel，判断它在这套构建上没有实际生效路径
 - † KV 臂整轮跑在 GPU 低频状态：它自己的预热只有 3,084.4 tok/s（同会话 NEW 3,927.9、GRP 3,948.4），prefill 数字是状态伪影不是开关效果
 - 方法学：预热前会话里第一个臂（旧引擎）16K 只有 3,490.9 tok/s，同轮第二个臂 4,343.4，看起来像 24% 的引擎差异；把顺序反过来并加预热后差值收敛到 3.6%。不做预热/不分顺序的单臂对比不可信
-- 新引擎启动日志仍是 `hipBLASLt tuning enabled (44 rows, gfx1100, version 100500)`，调优表收益保留
+- 新引擎启动日志仍是 `hipBLASLt tuning enabled (44 rows, gfx1100, version 100500)`，调优表收益保留（此轮用的是 44 行旧表）
 - 两个引擎的两道确定性题（`17×23`、指定 C 函数）输出逐字相同；non-finite 0 行；`_verify_service.py` 四色视觉题答对，decode 183.3 tok/s（草稿 242/357）
 - 现役已切换：`engine-wave32/strata.exe` = `b9369a90` 构建（59,945,984 B，SHA-256 `63f06909…`），回退文件 `strata-af94433.exe`（59,490,304 B，`9eec1d5f…`）
 
 
+### 6.5 社区 PR #9769 的 Qwen4 hipBLASLt 表（2026-12-14 晚，现役）
 
+来源：[Niko1221/Strata PR #9769](https://github.com/Niko1221/Strata/pull/9769)（`gfx1100-hipblaslt-100500-qwen4.txt`，30 行）
+把 gfx1100 / hipBLASLt 1.5.0（version 100500）的表按 Qwen4-35B-A3B 的矩阵形状重调，并增加 16K token bucket。
+原始结果：[`results/ab19-hipblaslt-qwen4.json`](../results/ab19-hipblaslt-qwen4.json)；
+脚本在工作区 `prefill-check/ab19.py`。表快照：[`config/tuning/gfx1100-hipblaslt-100500-qwen4.txt`](../config/tuning/gfx1100-hipblaslt-100500-qwen4.txt)。
+
+方法：除 `STRATA_HIPBLASLT_TUNING` 指向的表外，其余现役配置不变（b9369a90、54 开关、int8 KV、524288、`--spec 4`）。
+每臂独立起服务（8181 / 8182），先发一次丢弃的 16K 预热；每档 2 个逐字相同的 prompt（arm 间同 salt、两次不同 salt）、
+6 次 ~2K-context decode 和两道短问答。第一轮顺序 A→B，第二轮反序 B→A，取两轮平均。
+
+| 调优表 | 4K prefill | 16K prefill | 64K prefill | decode |
+|---|---:|---:|---:|---:|
+| A `gfx1100-q4lite-hipblaslt-100500.txt`（旧，44 行） | 3451.2 tok/s | 4308.1 | 4601.7 | 165.2 tok/s |
+| B `gfx1100-hipblaslt-100500-qwen4.txt`（新，30 行） | 3740.7 | 4779.4 | 5269.2 | 168.7 |
+| B 相对 A | **+8.4%** | **+10.9%** | **+14.5%** | +2.1%（噪声内） |
+
+- 每轮原始值：A 4K `3440.0 / 3462.3`、16K `4256.5 / 4359.8`、64K `4526.1 / 4677.3`；B 4K `3823.8 / 3657.6`、16K `4746.0 / 4812.9`、64K `5359.9 / 5178.5`
+- 两个候选臂都加载成功（启动日志 `30 rows, gfx1100, version 100500`），non-finite 0 行；两道短问答输出相同
+- 另试了把旧表 8 条 t=2048 行并入 B 的 38 行候选 C：4K / 16K / 64K 相对 B 为 -0.0% / +1.6% / -0.5%，没有一致收益，未采用
+- 换表后的标准 SSE 复测（同 `bench-metrics.py`，`results/bench-metrics-qwen4-table.json`）：TTFT p50 在五个档位从 278 / 601 / 1764 / 3326 / 597 ms 降到 **240 / 461 / 1242 / 2337 / 444 ms**；引擎 prefill 从 1569 / 2605 / 3316 / 3474 / 2326 升到 **1909 / 3414 / 4755 / 4986 / 2973 tok/s**。这是换表前后两次运行，不是同进程配对，整机差异不能全算在表上；配对证据是上面的 ab19
+- 换表后 `_verify_service.py` 通过（decode 176.9 tok/s、草稿 238/370、四色视觉答对）；64K 针检索两针全对（57,163 token，prefill 5105.7 tok/s，decode 187.7 tok/s）
+- **250K 仍未通过**：换表后以 222,433-token prompt 复测，约 47 s 后返回 503，引擎报 `prefill copy_i32: unspecified launch failure`。下一条小请求触发自动重启后正常；`_verify_service.py` 与 64K 针检索随后通过。该故障在旧表/旧引擎上也出现过，详见 README 的“注意”
+- 调优表的 solution id 绑定当前 hipBLASLt 构建（version 100500）和这张卡；换库或换卡要重调或至少重新做 A/B，引擎只校验版本号
+- 本轮还查看了 PR #9518、#9517、#9686、#9583、#9770、#9624、#9643、#9774 和 issue #9006；筛选记录见 [`COMMUNITY-2026-12-14.md`](COMMUNITY-2026-12-14.md)，均未进现役配置

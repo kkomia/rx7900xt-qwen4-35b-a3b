@@ -23,6 +23,11 @@ SHA-256 `63f06909725a3b5a260cf52c4313c7c7a46f698ff530a54e5883d23666014776`）即
 
 回退路径：`engine-wave32/strata-af94433.exe`（上一版自编译，源码 `af944334`，59,490,304 B）、`engine-0176/`（官方 0.1.76 原样）、`D:\Tools\strata-official`（0.1.75.1）。
 
+hipBLASLt 表：`engine-wave32/tuning/gfx1100-hipblaslt-100500-qwen4.txt`
+（社区 [PR #9769](https://github.com/Niko1221/Strata/pull/9769)，30 行，仓库快照 `config/tuning/`），
+由现役配置的 `env.STRATA_HIPBLASLT_TUNING` 指向。旧 44 行表 `gfx1100-q4lite-hipblaslt-100500.txt`
+仍在同目录作为回退。solution id 绑定 gfx1100 和 hipBLASLt 100500，换库/换卡必须重调或重做 A/B。
+
 ## 2. 模型产物
 
 | 文件 | 作用 |
