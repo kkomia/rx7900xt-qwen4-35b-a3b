@@ -13,5 +13,7 @@ export LIB="$MSVC/lib/x64;$WINSDK/Lib/10.0.26100.0/ucrt/x64;$WINSDK/Lib/10.0.261
 export ROCM_PATH="$SDKROOT"
 export HIP_PATH="$SDKROOT"
 
-cd /d/models/Qwen4-35B-A3B/src-7900xtx/AlligatorDan-Strata-7900XTX-af94433 || exit 1
+# 源码树：默认 b9369a90 快照；换版本用 bash scripts/build-hip.sh <源码目录>
+SRC="${1:-/d/models/Qwen4-35B-A3B/src-7900xtx/new-b9369a90}"
+cd "$SRC" || exit 1
 MSYS_NO_PATHCONV=1 cmake --build build/hip-clang-gfx1100 --target strata

@@ -17,11 +17,11 @@ bash scripts/build-hip-configure.sh
 bash scripts/build-hip.sh        # cmake --build build/hip-clang-gfx1100 --target strata
 ```
 
-产物 `build/hip-clang-gfx1100/strata.exe`（59,490,304 B，
-SHA-256 `9eec1d5f8da1297597b8a09d7fa1975207016acd31276f02474bee5973eec56b`）即运行目录里那一个。
+产物 `build/hip-clang-gfx1100/strata.exe`（59,945,984 B，
+SHA-256 `63f06909725a3b5a260cf52c4313c7c7a46f698ff530a54e5883d23666014776`）即运行目录里那一个，源码 `b9369a90`（fork 的 `q4-turbo-gfx1100` 头，2026-12-10）。
 引擎自报版本 `0.1.75.2`（源码树 CMake 的 project 版本），运行库来自 0.1.76 包。
 
-回退路径：`engine-0176/`（官方 0.1.76 原样）、`D:\Tools\strata-official`（0.1.75.1）。
+回退路径：`engine-wave32/strata-af94433.exe`（上一版自编译，源码 `af944334`，59,490,304 B）、`engine-0176/`（官方 0.1.76 原样）、`D:\Tools\strata-official`（0.1.75.1）。
 
 ## 2. 模型产物
 

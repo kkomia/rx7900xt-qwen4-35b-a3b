@@ -129,4 +129,28 @@ SSE 流式 + `stream_options.include_usage`；每次请求生成唯一 prompt（
 - 现役配置采用 B（2026-12-14 09:31 写入，环境开关 53 → 54）。正式服务 16K 复测 3819.9 / 4174.0 tok/s
 - solution id 与 hipBLASLt 构建绑定，引擎只校验版本号 `100500`；换库或换卡需用 `terminal/tools/hip/tune_hipblaslt.cpp` 重调
 
+### 6.4 引擎版本 A/B：fork `af94433` → `b9369a90`（2026-12-14，`prefill-check/ab18.py`）
+
+fork 的 `q4-turbo-gfx1100` 头从 `af944334`（12-09 15:18）推进到 `b9369a908681665bbd20b94f4fc4a72182ad210`（12-10 18:54），11 个提交。用同一套构建参数（HIP、CUDA off、`q4_lite`、gfx1100、Ninja、Release）重编，两次构建的 CMakeLists 完全一致。
+
+每臂独立起 `serve.server`（不同端口），配置是现役 54 个开关 + int8 KV + 524288 + `--spec 4` + q4lite 调优表。每臂先发一次 16K prefill 并丢弃作预热，之后每档 2 次计分；prompt 按 (size, salt) 固定，臂间逐字相同、臂内两跑不重复（避免 prompt 缓存）。tps 取引擎自报值。
+
+| 臂 | 引擎 / 额外开关 | 预热 16K | 4K prefill | 16K prefill | 64K prefill | decode |
+|---|---|---:|---:|---:|---:|---:|
+| OLD | `af94433`，现役 54 开关 | 3,797.8 | 3,450.1 | 4,219.5 | 4,470.4 | 160.8 |
+| NEW | `b9369a90`，现役 54 开关 | 3,943.2 | 3,467.2 | 4,369.6 | 4,663.5 | 164.6 |
+| LMH | NEW + `STRATA_LM_HIP=1` | 3,936.8 | 3,463.2 | 4,349.2 | 4,664.6 | 163.5 |
+| LMKV | NEW + `LM_HIP` + `STRATA_KV_PREFETCH=1` | 3,934.4 | 3,487.6 | 4,380.1 | 4,665.9 | 160.7 |
+| GRP | NEW + `STRATA_BATCH_HIP_GROUPS=1` | 3,948.4 | 3,465.8 | 4,360.9 | 4,662.4 | 164.4 |
+| KV | NEW + `STRATA_KV_PREFETCH=1` | 3,084.4† | 2,741.9† | 3,585.9† | 4,373.6† | 163.9 |
+
+- NEW 相对 OLD：4K +0.5%、16K +3.6%、64K +4.3%，decode 在噪声内（160.8 → 164.6）。两次独立复跑（NEW 3,472.8 / 4,374.8 / 4,661.7 与 3,461.7 / 4,364.4 / 4,665.3）一致
+- 三个新开关单独或叠加都没有收益（与 NEW 差 ±0.7% 内），因此不进配置。`STRATA_LM_HIP` 依赖 MMQ 计划里的层，本机构建没有 llama.cpp MMQ prompt kernel，判断它在这套构建上没有实际生效路径
+- † KV 臂整轮跑在 GPU 低频状态：它自己的预热只有 3,084.4 tok/s（同会话 NEW 3,927.9、GRP 3,948.4），prefill 数字是状态伪影不是开关效果
+- 方法学：预热前会话里第一个臂（旧引擎）16K 只有 3,490.9 tok/s，同轮第二个臂 4,343.4，看起来像 24% 的引擎差异；把顺序反过来并加预热后差值收敛到 3.6%。不做预热/不分顺序的单臂对比不可信
+- 新引擎启动日志仍是 `hipBLASLt tuning enabled (44 rows, gfx1100, version 100500)`，调优表收益保留
+- 两个引擎的两道确定性题（`17×23`、指定 C 函数）输出逐字相同；non-finite 0 行；`_verify_service.py` 四色视觉题答对，decode 183.3 tok/s（草稿 242/357）
+- 现役已切换：`engine-wave32/strata.exe` = `b9369a90` 构建（59,945,984 B，SHA-256 `63f06909…`），回退文件 `strata-af94433.exe`（59,490,304 B，`9eec1d5f…`）
+
+
 

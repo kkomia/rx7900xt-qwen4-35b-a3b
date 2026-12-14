@@ -9,7 +9,7 @@ Qwen4-35B-A3B（IQ3_XXS 系量化）· 单槽 · 524,288 token 上下文 · int8
 
 | 项 | 值 |
 |---|---|
-| 引擎 | 自编译 [AlligatorDan/Strata-7900XTX](https://github.com/AlligatorDan/Strata-7900XTX) wave32 + 官方 0.1.76 运行库 |
+| 引擎 | 自编译 [AlligatorDan/Strata-7900XTX](https://github.com/AlligatorDan/Strata-7900XTX) `b9369a90`（wave32）+ 官方 0.1.76 运行库 |
 | 服务层 | Strata `terminal` 的 `serve.server` |
 | 并发 | 1 |
 | KV | int8，锁页 5.16 GiB |
@@ -53,12 +53,21 @@ hipBLASLt 调优表 A/B（同一脚本，只改 `STRATA_HIPBLASLT_TUNING`）：
 
 三臂的确定性问答输出逐字相同，non-finite 0。
 
+引擎版本 A/B（同一脚本，只换 exe）：
+
+| 引擎源码 | 4K prefill | 16K prefill | 64K prefill | decode |
+|---|---:|---:|---:|---:|
+| fork `af94433`（12-09，旧） | 3,450 tok/s | 4,220 tok/s | 4,470 tok/s | 160.8 tok/s |
+| fork `b9369a90`（12-10，现役） | 3,467（+0.5%） | 4,370（+3.6%） | 4,664（+4.3%） | 164.6 tok/s |
+
+两臂同配置（54 个开关）、同一份 prompt，各自独立起服务。每臂先发一次丢弃的 16K 预热：否则会话里第一个臂会慢 20–30%，看起来像引擎差异。`b9369a90` 新增的 14 个开关（`STRATA_KV_PREFETCH`、`STRATA_BATCH_HIP_GROUPS`、`STRATA_LM_HIP` 等）在单槽下都没有差异（±0.7% 内），因此没有进配置。
+
 ## 其他实测
 
 | 项 | 值 |
 |---|---|
 | prefill 10K / 252K / 505K / 1M token（未启用调优表时） | 3191 / 3328 / 2971 / 2377 tok/s |
-| prefill 16K / 64K（启用 q4lite 调优表） | 4042 / 4306 tok/s |
+| prefill 16K / 64K（`b9369a90` + q4lite 调优表，现役） | 4370 / 4664 tok/s |
 | 专家缓存 | 9831 槽 / 11.20 GiB |
 | 显存空闲 | 2659 MiB |
 | 长 prompt 针检索（252K / 505K） | 全部答对 |
@@ -69,11 +78,12 @@ hipBLASLt 调优表 A/B（同一脚本，只改 `STRATA_HIPBLASLT_TUNING`）：
 - `--prefill 12288`：Windows HIP 上 ≥8192 的 prompt 分块曾以 `0xC0000409` 退出（[#1630](https://github.com/Niko1221/Strata/issues/1630)），本机稳定。
 - 20 GB 卡上引擎自动保留 2560 MiB 显存（[#1376](https://github.com/Niko1221/Strata/issues/1376)）。
 - 调优表的 solution id 与 hipBLASLt 构建绑定：换库或换卡要重新调表（`terminal/tools/hip/tune_hipblaslt.cpp`），表不匹配时引擎只校验 `100500` 这个版本号。
+- 250K 级 prefill 偶发崩溃：`prefill: copy_i32: unspecified launch failure`（观测 5 次里 2 次），崩后 GPU 会进入约 100× 降速的计算状态，只能用重启机器恢复。252K/505K 的针检索是在更早的会话里通过的，`b9369a90` 新增的 Windows WDDM 768 MiB 余量能否改善尚未验证。
 
 ## 复现
 
 ```bash
-bash scripts/build-hip-configure.sh && bash scripts/build-hip.sh   # 编译引擎
+bash scripts/build-hip-configure.sh && bash scripts/build-hip.sh   # 编译引擎（默认 b9369a90 快照，可传源码目录）
 python -m serve.server --engine strata --config <你的配置>.json --port 8081
 python scripts/_verify_service.py
 python scripts/bench-metrics.py

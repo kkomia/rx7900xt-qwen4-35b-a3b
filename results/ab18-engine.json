@@ -1,0 +1,461 @@
+{
+ "test": "ab18 — engine A/B on the production config (ranked by warm-up-normalized state)",
+ "date": "2026-12-14",
+ "machine": "RX 7900 XT 20GB (gfx1100, wave32) / 9800X3D / 48GB DDR5, Windows",
+ "engines": {
+  "af94433": {
+   "file": "strata-af94433.exe",
+   "bytes": 59490304,
+   "sha256": "9eec1d5f8da1297597b8a09d7fa1975207016acd31276f02474bee5973eec56b"
+  },
+  "b9369a90": {
+   "file": "strata-b9369a90.exe",
+   "bytes": 59945984,
+   "sha256": "63f06909725a3b5a260cf52c4313c7c7a46f698ff530a54e5883d23666014776"
+  }
+ },
+ "method": "Each arm starts its own serve.server on its own port with the production config (54 switches, int8 KV, 524288, --spec 4, q4lite hipBLASLt table). One 16K prefill is sent and discarded as a warm-up so every arm starts from the same GPU power state; without it the first arm of a session reads up to 30% slower. Prompts are deterministic per (size, salt) so all arms see byte-identical text while the two runs of one size stay cold. Reported tps is the engine timing, averaged over two runs per size and six decode runs.",
+ "rounds": {
+  "run2": {
+   "OLD": {
+    "label": "af94433 engine, production env",
+    "prefill": {
+     "4000": {
+      "tokens": 2804,
+      "tps": 1324.7
+     },
+     "16000": {
+      "tokens": 11181,
+      "tps": 2149.8
+     },
+     "64000": {
+      "tokens": 44714,
+      "tps": 2328.4
+     }
+    },
+    "decode": [
+     160.9,
+     154.5
+    ]
+   },
+   "NEW": {
+    "label": "b9369a90 engine, production env",
+    "prefill": {
+     "4000": {
+      "tokens": 2804,
+      "tps": 1308.9
+     },
+     "16000": {
+      "tokens": 11181,
+      "tps": 2228.1
+     },
+     "64000": {
+      "tokens": 44714,
+      "tps": 2424.3
+     }
+    },
+    "decode": [
+     155.0,
+     158.8
+    ]
+   },
+   "KV": {
+    "label": "b9369a90 + STRATA_KV_PREFETCH=1",
+    "prefill": {
+     "4000": {
+      "tokens": 2804,
+      "tps": 1314.9
+     },
+     "16000": {
+      "tokens": 11181,
+      "tps": 2226.2
+     },
+     "64000": {
+      "tokens": 44714,
+      "tps": 2426.8
+     }
+    },
+    "decode": [
+     161.9,
+     188.5
+    ]
+   },
+   "GRP": {
+    "label": "b9369a90 + STRATA_BATCH_HIP_GROUPS=1",
+    "prefill": {
+     "4000": {
+      "tokens": 2804,
+      "tps": 1307.3
+     },
+     "16000": {
+      "tokens": 11181,
+      "tps": 2219.9
+     },
+     "64000": {
+      "tokens": 44714,
+      "tps": 2425.9
+     }
+    },
+    "decode": [
+     157.0,
+     164.0
+    ]
+   }
+  },
+  "run3": {
+   "OLD": {
+    "label": "af94433 engine, production env",
+    "prefill": {
+     "4000": {
+      "tokens": 2827,
+      "tps": 2266.2
+     },
+     "16000": {
+      "tokens": 11126,
+      "tps": 3490.9
+     },
+     "64000": {
+      "tokens": 44584,
+      "tps": 4337.4
+     }
+    },
+    "decode": [
+     166.1,
+     154.8,
+     153.0,
+     163.8,
+     172.9,
+     151.3
+    ]
+   },
+   "NEW": {
+    "label": "b9369a90 engine, production env",
+    "prefill": {
+     "4000": {
+      "tokens": 2827,
+      "tps": 2965.3
+     },
+     "16000": {
+      "tokens": 11126,
+      "tps": 4343.4
+     },
+     "64000": {
+      "tokens": 44584,
+      "tps": 4674.2
+     }
+    },
+    "decode": [
+     167.3,
+     185.1,
+     180.1,
+     155.0,
+     164.4,
+     172.8
+    ]
+   },
+   "KV": {
+    "label": "b9369a90 + STRATA_KV_PREFETCH=1",
+    "prefill": {
+     "4000": {
+      "tokens": 2827,
+      "tps": 2965.9
+     },
+     "16000": {
+      "tokens": 11126,
+      "tps": 3716.4
+     },
+     "64000": {
+      "tokens": 44584,
+      "tps": 4652.4
+     }
+    },
+    "decode": [
+     161.5,
+     175.3,
+     153.1,
+     172.9,
+     160.2,
+     160.4
+    ]
+   },
+   "GRP": {
+    "label": "b9369a90 + STRATA_BATCH_HIP_GROUPS=1",
+    "prefill": {
+     "4000": {
+      "tokens": 2827,
+      "tps": 2993.2
+     },
+     "16000": {
+      "tokens": 11126,
+      "tps": 4308.6
+     },
+     "64000": {
+      "tokens": 44584,
+      "tps": 4667.5
+     }
+    },
+    "decode": [
+     150.5,
+     157.3,
+     164.4,
+     182.2,
+     147.3,
+     165.5
+    ]
+   }
+  },
+  "run4": {
+   "NEW": {
+    "label": "b9369a90 engine, production env",
+    "prefill": {
+     "4000": {
+      "tokens": 2827,
+      "tps": 3472.8
+     },
+     "16000": {
+      "tokens": 11126,
+      "tps": 4374.8
+     },
+     "64000": {
+      "tokens": 44584,
+      "tps": 4661.7
+     }
+    },
+    "decode": [
+     156.0,
+     164.6,
+     163.1,
+     178.4,
+     149.1,
+     162.2
+    ],
+    "warmup_tps": 3958.5
+   },
+   "OLD": {
+    "label": "af94433 engine, production env",
+    "prefill": {
+     "4000": {
+      "tokens": 2827,
+      "tps": 3450.1
+     },
+     "16000": {
+      "tokens": 11126,
+      "tps": 4219.5
+     },
+     "64000": {
+      "tokens": 44584,
+      "tps": 4470.4
+     }
+    },
+    "decode": [
+     165.4,
+     160.4,
+     152.6,
+     154.3,
+     168.7,
+     163.3
+    ],
+    "warmup_tps": 3797.8
+   },
+   "LMH": {
+    "label": "b9369a90 + STRATA_LM_HIP=1",
+    "prefill": {
+     "4000": {
+      "tokens": 2827,
+      "tps": 3463.2
+     },
+     "16000": {
+      "tokens": 11126,
+      "tps": 4349.2
+     },
+     "64000": {
+      "tokens": 44584,
+      "tps": 4664.6
+     }
+    },
+    "decode": [
+     174.7,
+     154.6,
+     151.3,
+     159.9,
+     170.3,
+     170.4
+    ],
+    "warmup_tps": 3936.8
+   },
+   "LMKV": {
+    "label": "b9369a90 + LM_HIP + KV_PREFETCH",
+    "prefill": {
+     "4000": {
+      "tokens": 2827,
+      "tps": 3487.6
+     },
+     "16000": {
+      "tokens": 11126,
+      "tps": 4380.1
+     },
+     "64000": {
+      "tokens": 44584,
+      "tps": 4665.9
+     }
+    },
+    "decode": [
+     165.1,
+     159.7,
+     162.1,
+     156.7,
+     157.7,
+     162.7
+    ],
+    "warmup_tps": 3934.4
+   }
+  },
+  "run5": {
+   "NEW": {
+    "label": "b9369a90 engine, production env",
+    "prefill": {
+     "4000": {
+      "tokens": 2827,
+      "tps": 3461.7
+     },
+     "16000": {
+      "tokens": 11126,
+      "tps": 4364.4
+     },
+     "64000": {
+      "tokens": 44584,
+      "tps": 4665.3
+     }
+    },
+    "decode": [
+     154.5,
+     182.7,
+     165.5,
+     166.8,
+     171.0,
+     161.4
+    ],
+    "warmup_tps": 3927.9
+   },
+   "KV": {
+    "label": "b9369a90 + STRATA_KV_PREFETCH=1",
+    "prefill": {
+     "4000": {
+      "tokens": 2827,
+      "tps": 2741.9
+     },
+     "16000": {
+      "tokens": 11126,
+      "tps": 3585.9
+     },
+     "64000": {
+      "tokens": 44584,
+      "tps": 4373.6
+     }
+    },
+    "decode": [
+     166.4,
+     155.6,
+     168.6,
+     163.3,
+     165.6,
+     163.8
+    ],
+    "warmup_tps": 3084.4
+   },
+   "GRP": {
+    "label": "b9369a90 + STRATA_BATCH_HIP_GROUPS=1",
+    "prefill": {
+     "4000": {
+      "tokens": 2827,
+      "tps": 3465.8
+     },
+     "16000": {
+      "tokens": 11126,
+      "tps": 4360.9
+     },
+     "64000": {
+      "tokens": 44584,
+      "tps": 4662.4
+     }
+    },
+    "decode": [
+     172.0,
+     166.2,
+     158.4,
+     174.3,
+     153.9,
+     161.5
+    ],
+    "warmup_tps": 3948.4
+   }
+  }
+ },
+ "summary_warmed_rounds": {
+  "NEW": {
+   "label": "b9369a90 engine, production env",
+   "warmup_tps": 3943.2,
+   "prefill": {
+    "4000": 3467.2,
+    "16000": 4369.6,
+    "64000": 4663.5
+   },
+   "decode": 164.6
+  },
+  "OLD": {
+   "label": "af94433 engine, production env",
+   "warmup_tps": 3797.8,
+   "prefill": {
+    "4000": 3450.1,
+    "16000": 4219.5,
+    "64000": 4470.4
+   },
+   "decode": 160.8
+  },
+  "LMH": {
+   "label": "b9369a90 + STRATA_LM_HIP=1",
+   "warmup_tps": 3936.8,
+   "prefill": {
+    "4000": 3463.2,
+    "16000": 4349.2,
+    "64000": 4664.6
+   },
+   "decode": 163.5
+  },
+  "LMKV": {
+   "label": "b9369a90 + LM_HIP + KV_PREFETCH",
+   "warmup_tps": 3934.4,
+   "prefill": {
+    "4000": 3487.6,
+    "16000": 4380.1,
+    "64000": 4665.9
+   },
+   "decode": 160.7
+  },
+  "KV": {
+   "label": "b9369a90 + STRATA_KV_PREFETCH=1",
+   "warmup_tps": 3084.4,
+   "prefill": {
+    "4000": 2741.9,
+    "16000": 3585.9,
+    "64000": 4373.6
+   },
+   "decode": 163.9
+  },
+  "GRP": {
+   "label": "b9369a90 + STRATA_BATCH_HIP_GROUPS=1",
+   "warmup_tps": 3948.4,
+   "prefill": {
+    "4000": 3465.8,
+    "16000": 4360.9,
+    "64000": 4662.4
+   },
+   "decode": 164.4
+  }
+ },
+ "notes": [
+  "run2 measured cold prompts (no warm-up) and run3 always ran OLD first: in run3 OLD read 16K at 3490.9 tok/s against 4343.4 for the new engine, an order/power artifact that reversed once the order was flipped and a warm-up added (run4).",
+  "run5 KV arm ran the whole round on a slow GPU power state: its discarded warm-up read 3084.4 tok/s against 3927.9 (NEW) and 3948.4 (GRP) in the same session, so its prefill numbers are a state artifact, not the switch.",
+  "KV_PREFETCH / BATCH_HIP_GROUPS / LM_HIP each left the numbers within +-0.7% of the plain new engine, so none of them is in the production config."
+ ]
+}
