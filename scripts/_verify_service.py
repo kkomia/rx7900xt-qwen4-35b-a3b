@@ -1,5 +1,6 @@
 import json, time, urllib.request
 CFG = r'D:/models/Qwen4-35B-A3B/strata-batch-gsq.json'
+FIXTURES = r'D:/models/Qwen4-35B-A3B/rx7900xt-qwen4-35b-a3b/fixtures'
 KEY = json.load(open(CFG, encoding='utf-8'))['api_key']
 BASE = 'http://127.0.0.1:8081'
 def status():
@@ -17,7 +18,7 @@ print('concurrency    :', st.get('concurrency'))
 print('vision         :', st.get('vision'))
 print()
 print('--- decode check (code prompt, 384 tokens) ---')
-code_prompt = open(r'D:/models/Qwen4-35B-A3B/prompt_code.txt', encoding='utf-8').read().strip()
+code_prompt = open(FIXTURES + '/prompt_code.txt', encoding='utf-8').read().strip()
 out = chat({'messages': [{'role': 'user', 'content': 'Write a Python function that merges two sorted lists. Explain the complexity.'}],
             'max_tokens': 384, 'temperature': 0.0, 'stream': False})
 time.sleep(1.5)
@@ -27,7 +28,7 @@ print('predicted_n=%s  predicted_per_second=%s  draft accepted=%s/%s' % (
 print()
 print('--- vision check (four quadrants) ---')
 try:
-    vr = json.load(open(r'D:/models/Qwen4-35B-A3B/vision-request.json', encoding='utf-8'))
+    vr = json.load(open(FIXTURES + '/vision-request.json', encoding='utf-8'))
     out = chat(vr)
     msg = out.get('choices', [{}])[0].get('message', {})
     print('vision answer:', (msg.get('content') or '')[:200])

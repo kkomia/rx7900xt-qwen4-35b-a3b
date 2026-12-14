@@ -83,6 +83,7 @@ curl -s -S --max-time 10 http://127.0.0.1:8081/health
 
 所有脚本都从 `D:/models/Qwen4-35B-A3B/strata-batch-gsq.json` 读 `api_key`（不硬编码），
 路径与端口写死在本机，换机器需要改。跑基准脚本会自己起停引擎，**不要**在 8081 正式服务运行时去动它的配置。
+验证脚本使用仓库内的 `fixtures/`（`prompt_code.txt`、`vision-request.json`、`test-quadrants.png`）。
 
 ## 5. 密钥
 

@@ -1,6 +1,7 @@
 import json, random, time, urllib.request
 
 CFG = r'D:/models/Qwen4-35B-A3B/strata-batch-gsq.json'
+FIXTURES = r'D:/models/Qwen4-35B-A3B/rx7900xt-qwen4-35b-a3b/fixtures'
 KEY = json.load(open(CFG, encoding='utf-8'))['api_key']
 BASE = 'http://127.0.0.1:8081'
 
@@ -64,7 +65,7 @@ print()
 
 print('--- vision (four quadrants) ---')
 try:
-    vr = json.load(open(r'D:/models/Qwen4-35B-A3B/vision-request.json', encoding='utf-8'))
+    vr = json.load(open(FIXTURES + '/vision-request.json', encoding='utf-8'))
     out = chat(vr)
     print('vision answer:', answer_text(out)[:200].replace('\n', ' '))
 except Exception as e:
