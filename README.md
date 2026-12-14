@@ -60,7 +60,7 @@ hipBLASLt 调优表 A/B（同一脚本，只改 `STRATA_HIPBLASLT_TUNING`）：
 | fork `af94433`（12-09，旧） | 3,450 tok/s | 4,220 tok/s | 4,470 tok/s | 160.8 tok/s |
 | fork `b9369a90`（12-10，现役） | 3,467（+0.5%） | 4,370（+3.6%） | 4,664（+4.3%） | 164.6 tok/s |
 
-两臂同配置（54 个开关）、同一份 prompt，各自独立起服务。每臂先发一次丢弃的 16K 预热：否则会话里第一个臂会慢 20–30%，看起来像引擎差异。`b9369a90` 新增的 14 个开关（`STRATA_KV_PREFETCH`、`STRATA_BATCH_HIP_GROUPS`、`STRATA_LM_HIP` 等）在单槽下都没有差异（±0.7% 内），因此没有进配置。
+两臂同配置（54 个开关）、同一份 prompt，各自独立起服务。每臂先发一次丢弃的 16K 预热：否则会话里第一个臂会慢 20–30%，看起来像引擎差异。`b9369a90` 新增 14 个开关，其中与单槽可能相关的 3 个（`STRATA_KV_PREFETCH`、`STRATA_BATCH_HIP_GROUPS`、`STRATA_LM_HIP`）实测与默认路径差 ±0.7% 内，其余只在多槽（`parallel>1`）生效，因此都没有进配置。
 
 ## 其他实测
 
