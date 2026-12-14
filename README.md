@@ -16,7 +16,7 @@ Qwen4-35B-A3B（IQ3_XXS 系量化）· 单槽 · 524,288 token 上下文 · int8
 | 上下文 | 524288 |
 | prefill | 12288 |
 | 投机 | `--spec 4` + MTP |
-| 环境开关 | 53 个（decode / verify / MTP / 内存），列表在配置文件的 `env` |
+| 环境开关 | 54 个（decode / verify / MTP / 内存 / hipBLASLt），列表在配置文件的 `env` |
 | 视觉 | CPU 读取器 |
 
 ## 实测
@@ -43,11 +43,22 @@ Qwen4-35B-A3B（IQ3_XXS 系量化）· 单槽 · 524,288 token 上下文 · int8
 
 prefill ±2%，TTFT ±3%。
 
+hipBLASLt 调优表 A/B（同一脚本，只改 `STRATA_HIPBLASLT_TUNING`）：
+
+| 调优表 | 4K prefill | 16K prefill | 64K prefill | decode |
+|---|---:|---:|---:|---:|
+| 默认 `gfx1100-hipblaslt-100500.txt`（32 行） | 2,294 tok/s | 3,342 tok/s | 3,532 tok/s | 152.7 tok/s |
+| `gfx1100-q4lite-hipblaslt-100500.txt`（44 行，现役） | 2,775（+20.9%） | 4,042（+20.9%） | 4,306（+21.9%） | 153.6 tok/s |
+| 上游 PR #9481 `-rocm102`（73 行，未采用） | 2,502（+9.0%） | 3,363（+0.6%） | 3,536（+0.1%） | 147.0 tok/s |
+
+三臂的确定性问答输出逐字相同，non-finite 0。
+
 ## 其他实测
 
 | 项 | 值 |
 |---|---|
-| prefill 10K / 252K / 505K / 1M token | 3191 / 3328 / 2971 / 2377 tok/s |
+| prefill 10K / 252K / 505K / 1M token（未启用调优表时） | 3191 / 3328 / 2971 / 2377 tok/s |
+| prefill 16K / 64K（启用 q4lite 调优表） | 4042 / 4306 tok/s |
 | 专家缓存 | 9831 槽 / 11.20 GiB |
 | 显存空闲 | 2659 MiB |
 | 长 prompt 针检索（252K / 505K） | 全部答对 |
@@ -57,6 +68,7 @@ prefill ±2%，TTFT ±3%。
 
 - `--prefill 12288`：Windows HIP 上 ≥8192 的 prompt 分块曾以 `0xC0000409` 退出（[#1630](https://github.com/Niko1221/Strata/issues/1630)），本机稳定。
 - 20 GB 卡上引擎自动保留 2560 MiB 显存（[#1376](https://github.com/Niko1221/Strata/issues/1376)）。
+- 调优表的 solution id 与 hipBLASLt 构建绑定：换库或换卡要重新调表（`terminal/tools/hip/tune_hipblaslt.cpp`），表不匹配时引擎只校验 `100500` 这个版本号。
 
 ## 复现
 

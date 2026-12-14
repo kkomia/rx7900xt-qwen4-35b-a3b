@@ -113,3 +113,20 @@ SSE 流式 + `stream_options.include_usage`；每次请求生成唯一 prompt（
 - prefill ±2%、TTFT ±3%；引擎日志 non-finite 0 行；专家缓存 9831 槽 / 11.20 GiB，显存空闲 2659 MiB
 - `_verify_service.py`：代码 prompt decode 193.2 tok/s（草稿 249/355），四色视觉题答对
 
+### 6.3 hipBLASLt 调优表（2026-12-14，`prefill-check/ab17.py`）
+
+引擎默认读 `tuning/gfx1100-hipblaslt-100500.txt`（32 行）。只改 `STRATA_HIPBLASLT_TUNING` 指向不同的表，其余配置（含 53 个开关、`--spec 4`、int8、524288）不变。每档 2 次计分。
+
+| 臂 | 调优表 | 4K prefill | 16K prefill | 64K prefill | decode | 启动日志 |
+|---|---|---:|---:|---:|---:|---|
+| A | `gfx1100-hipblaslt-100500.txt`（32 行，默认） | 2294.1 tok/s | 3342.1 | 3531.7 | 152.7 tok/s | 32 rows |
+| B | `gfx1100-q4lite-hipblaslt-100500.txt`（44 行） | 2774.7 | 4041.7 | 4305.8 | 153.6 | 44 rows |
+| C | 上游 PR #9481 `gfx1100-hipblaslt-100500-rocm102-73rows.txt`（73 行） | 2501.6 | 3362.7 | 3535.7 | 147.0 | 73 rows |
+
+- B 相对 A：+20.9% / +20.9% / +21.9%，三档一致；decode 不变
+- C 相对 A：+9.0% / +0.6% / +0.1%，长 prompt 无收益。该表在上游是为 ROCm 10.2 **正式库**调的，与本机引擎自带库不匹配
+- 三个臂的两道确定性题（`17×23`、指定 C 函数）输出逐字相同；non-finite 0 行
+- 现役配置采用 B（2026-12-14 09:31 写入，环境开关 53 → 54）。正式服务 16K 复测 3819.9 / 4174.0 tok/s
+- solution id 与 hipBLASLt 构建绑定，引擎只校验版本号 `100500`；换库或换卡需用 `terminal/tools/hip/tune_hipblaslt.cpp` 重调
+
+

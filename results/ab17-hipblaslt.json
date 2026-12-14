@@ -1,0 +1,329 @@
+{
+ "A": {
+  "label": "default 32-row table",
+  "table": null,
+  "failed": false,
+  "prefill": [
+   {
+    "target": 4000,
+    "runs": [
+     {
+      "ok": true,
+      "wall": 1.7,
+      "tokens": 2878,
+      "out_tokens": 8,
+      "prompt_tps": 1729.4,
+      "decode_tps": 130.3,
+      "answer": "The user has sent a long stream of"
+     },
+     {
+      "ok": true,
+      "wall": 1.1,
+      "tokens": 2831,
+      "out_tokens": 8,
+      "prompt_tps": 2858.7,
+      "decode_tps": 143.4,
+      "answer": "The user has sent a long stream of"
+     }
+    ],
+    "tokens": 2878,
+    "tps": 2294.1
+   },
+   {
+    "target": 16000,
+    "runs": [
+     {
+      "ok": true,
+      "wall": 3.4,
+      "tokens": 11158,
+      "out_tokens": 8,
+      "prompt_tps": 3344.1,
+      "decode_tps": 139.9,
+      "answer": "The user has sent a long stream of"
+     },
+     {
+      "ok": true,
+      "wall": 3.4,
+      "tokens": 11175,
+      "out_tokens": 8,
+      "prompt_tps": 3340.2,
+      "decode_tps": 143.1,
+      "answer": "The user has sent a long stream of"
+     }
+    ],
+    "tokens": 11158,
+    "tps": 3342.1
+   },
+   {
+    "target": 64000,
+    "runs": [
+     {
+      "ok": true,
+      "wall": 12.8,
+      "tokens": 44821,
+      "out_tokens": 8,
+      "prompt_tps": 3544.8,
+      "decode_tps": 107.2,
+      "answer": "The user has sent an enormous block of"
+     },
+     {
+      "ok": true,
+      "wall": 12.8,
+      "tokens": 44783,
+      "out_tokens": 8,
+      "prompt_tps": 3518.5,
+      "decode_tps": 138.2,
+      "answer": "The user has sent a huge block of"
+     }
+    ],
+    "tokens": 44821,
+    "tps": 3531.7
+   }
+  ],
+  "decode": [
+   {
+    "ok": true,
+    "wall": 2.6,
+    "tokens": 1499,
+    "out_tokens": 256,
+    "prompt_tps": 2054.8,
+    "decode_tps": 139.4,
+    "answer": "The user has given a long stream of Greek-letter tokens that look like LLM infer"
+   },
+   {
+    "ok": true,
+    "wall": 2.1,
+    "tokens": 1485,
+    "out_tokens": 256,
+    "prompt_tps": 2519.5,
+    "decode_tps": 165.9,
+    "answer": "The user has given a long block of random Greek-letter words (technical ML/LLM-i"
+   }
+  ],
+  "quality": {
+   "math": "39117 × 23 = 391.",
+   "code": "```c\nint add(int a, int b) { return a + b; }\n```The user wants exactly this C fu"
+  },
+  "tuning_line": "prefill gemm: hipBLASLt tuning enabled (32 rows, gfx1100, version 100500)",
+  "decode_tps": 152.7,
+  "nonfinite": 0
+ },
+ "B": {
+  "label": "q4lite 44-row table",
+  "table": "D:/models/Qwen4-35B-A3B/engine-wave32/tuning/gfx1100-q4lite-hipblaslt-100500.txt",
+  "failed": false,
+  "prefill": [
+   {
+    "target": 4000,
+    "runs": [
+     {
+      "ok": true,
+      "wall": 1.3,
+      "tokens": 2792,
+      "out_tokens": 8,
+      "prompt_tps": 2247.6,
+      "decode_tps": 118.7,
+      "answer": "The user has sent a long stream of"
+     },
+     {
+      "ok": true,
+      "wall": 0.9,
+      "tokens": 2826,
+      "out_tokens": 8,
+      "prompt_tps": 3301.8,
+      "decode_tps": 142.3,
+      "answer": "The user has sent a long stream of"
+     }
+    ],
+    "tokens": 2792,
+    "tps": 2774.7
+   },
+   {
+    "target": 16000,
+    "runs": [
+     {
+      "ok": true,
+      "wall": 2.9,
+      "tokens": 11288,
+      "out_tokens": 8,
+      "prompt_tps": 4028.3,
+      "decode_tps": 139.6,
+      "answer": "The user has sent a long stream of"
+     },
+     {
+      "ok": true,
+      "wall": 2.9,
+      "tokens": 11259,
+      "out_tokens": 8,
+      "prompt_tps": 4055.0,
+      "decode_tps": 114.4,
+      "answer": "The user has sent a long stream of"
+     }
+    ],
+    "tokens": 11288,
+    "tps": 4041.7
+   },
+   {
+    "target": 64000,
+    "runs": [
+     {
+      "ok": true,
+      "wall": 10.4,
+      "tokens": 44639,
+      "out_tokens": 8,
+      "prompt_tps": 4337.5,
+      "decode_tps": 89.6,
+      "answer": "The user has sent an enormous wall of"
+     },
+     {
+      "ok": true,
+      "wall": 10.5,
+      "tokens": 44597,
+      "out_tokens": 8,
+      "prompt_tps": 4274.0,
+      "decode_tps": 114.3,
+      "answer": "The user has given a long stream of"
+     }
+    ],
+    "tokens": 44639,
+    "tps": 4305.8
+   }
+  ],
+  "decode": [
+   {
+    "ok": true,
+    "wall": 2.3,
+    "tokens": 1447,
+    "out_tokens": 256,
+    "prompt_tps": 2459.6,
+    "decode_tps": 153.8,
+    "answer": "The user has given a long block of seemingly random technical vocabulary words —"
+   },
+   {
+    "ok": true,
+    "wall": 2.2,
+    "tokens": 1456,
+    "out_tokens": 256,
+    "prompt_tps": 2839.3,
+    "decode_tps": 153.4,
+    "answer": "The user has given a long block of random Greek-letter tokens — essentially nons"
+   }
+  ],
+  "quality": {
+   "math": "39117 × 23 = 391.",
+   "code": "int add(int a, int b) { return a + b; }The user wants exactly this C function an"
+  },
+  "tuning_line": "prefill gemm: hipBLASLt tuning enabled (44 rows, gfx1100, version 100500)",
+  "decode_tps": 153.6,
+  "nonfinite": 0
+ },
+ "C": {
+  "label": "rocm102 73-row table",
+  "table": "D:/models/Qwen4-35B-A3B/bench/tuning/gfx1100-hipblaslt-100500-rocm102-73rows.txt",
+  "failed": false,
+  "prefill": [
+   {
+    "target": 4000,
+    "runs": [
+     {
+      "ok": true,
+      "wall": 1.4,
+      "tokens": 2833,
+      "out_tokens": 8,
+      "prompt_tps": 2091.2,
+      "decode_tps": 133.1,
+      "answer": "The user has sent a long stream of"
+     },
+     {
+      "ok": true,
+      "wall": 1.0,
+      "tokens": 2801,
+      "out_tokens": 8,
+      "prompt_tps": 2911.9,
+      "decode_tps": 141.6,
+      "answer": "The user has given a long stream of"
+     }
+    ],
+    "tokens": 2833,
+    "tps": 2501.6
+   },
+   {
+    "target": 16000,
+    "runs": [
+     {
+      "ok": true,
+      "wall": 3.4,
+      "tokens": 11136,
+      "out_tokens": 8,
+      "prompt_tps": 3370.9,
+      "decode_tps": 126.0,
+      "answer": "The user has sent a huge block of"
+     },
+     {
+      "ok": true,
+      "wall": 3.4,
+      "tokens": 11137,
+      "out_tokens": 8,
+      "prompt_tps": 3354.4,
+      "decode_tps": 115.8,
+      "answer": "The user has sent a long string of"
+     }
+    ],
+    "tokens": 11136,
+    "tps": 3362.7
+   },
+   {
+    "target": 64000,
+    "runs": [
+     {
+      "ok": true,
+      "wall": 12.7,
+      "tokens": 44760,
+      "out_tokens": 8,
+      "prompt_tps": 3557.0,
+      "decode_tps": 91.0,
+      "answer": "The user has sent an enormous wall of"
+     },
+     {
+      "ok": true,
+      "wall": 12.9,
+      "tokens": 44802,
+      "out_tokens": 8,
+      "prompt_tps": 3514.3,
+      "decode_tps": 135.1,
+      "answer": "The user has sent a huge block of"
+     }
+    ],
+    "tokens": 44760,
+    "tps": 3535.7
+   }
+  ],
+  "decode": [
+   {
+    "ok": true,
+    "wall": 2.4,
+    "tokens": 1498,
+    "out_tokens": 256,
+    "prompt_tps": 2174.5,
+    "decode_tps": 147.8,
+    "answer": "The user has given a long block of Greek-letter words that appear to be random t"
+   },
+   {
+    "ok": true,
+    "wall": 2.4,
+    "tokens": 1438,
+    "out_tokens": 256,
+    "prompt_tps": 2355.4,
+    "decode_tps": 146.2,
+    "answer": "The user has given a long stream of Greek-letter tokens that look like a synthet"
+   }
+  ],
+  "quality": {
+   "math": "39117 × 23 = 391.",
+   "code": "int addThe user wants exactly this C function and nothing else. So I should outp"
+  },
+  "tuning_line": "prefill gemm: hipBLASLt tuning enabled (73 rows, gfx1100, version 100500)",
+  "decode_tps": 147.0,
+  "nonfinite": 0
+ }
+}
