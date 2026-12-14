@@ -1,0 +1,285 @@
+{
+  "validated_at": "2026-12-15T00:26:03+08:00",
+  "platform": {
+    "os": "Microsoft Windows [Version 10.0.26300.10248]",
+    "hardware": "AMD Radeon RX 7900 XT 20 GB (gfx1100)",
+    "api": "native Windows, no WSL",
+    "hip_runtime": "HIP 7.17.26434 / amdhip64_7.dll",
+    "rust": "rustc 1.100.0 MSVC"
+  },
+  "source": {
+    "upstream": "warpfront/hipfire beta",
+    "upstream_commit": "a4a3c354036f233b000e6e13ac31b4581705f455",
+    "local_head": "66b51c333317c9260faa5971b5ddfbd20ef88057",
+    "local_changes": "clean",
+    "local_commits": [
+      "66b51c3 raufaser | fix(loader): Windows host-memory fallback for pinned-RAM admission",
+      "170d41f raufaser | fix(loader): positional HFQ reads on Windows (seek_read, not shared-cursor seek)",
+      "3faac0b dsh-local | fix(windows): pass ROCm device bitcode path explicitly",
+      "1281229 dsh-local | baseline: warpfront/hipfire beta a4a3c354036f233b000e6e13ac31b4581705f455 archive"
+    ]
+  },
+  "binaries": {
+    "daemon.exe": {
+      "bytes": 132555776,
+      "sha256": "38b0bd21aa10bbc579a49d4988123c55f93530874278c9be7aa7e9e28406e4b0"
+    },
+    "hipfire.exe": {
+      "bytes": 121278976,
+      "sha256": "3baea5743db97f296f03730c6a2f1f980efb04855fb744d255f22c74a848b767"
+    }
+  },
+  "precompile": {
+    "exit": 0,
+    "modules": 409,
+    "log": "D:\\models\\Qwen4-35B-A3B\\hipfire-win\\logs\\precompile-r2.log",
+    "fix": "local patch 3faac0b adds --rocm-device-lib-path=<root>/lib/llvm/amdgcn/bitcode when present; upstream PR #1268 commits 67efb9a09b and 53a55fad88 imported for Windows HFQ positional reads and host-RAM admission"
+  },
+  "smoke_run": {
+    "model": "qwen3.5:0.8b.mq4 (550 MiB, known-good)",
+    "prompt": "What is 17 + 25? Reply with only the final number.",
+    "result": {
+      "content": "42",
+      "tokens": 172,
+      "tok_s": 390.5,
+      "finish_reason": "stop"
+    },
+    "runtime_hipcc_compiles": 0,
+    "errors": 0,
+    "kv": "q8 legacy",
+    "context": 4096,
+    "placement": "fully resident"
+  },
+  "bench_short_prompt": {
+    "log": "D:\\models\\Qwen4-35B-A3B\\hipfire-win\\logs\\bench-0.8b-final.out.json",
+    "prompt_tokens": 24,
+    "prompt_md5": "d94d3115a3001f08a654d91461d6bdc4",
+    "decode_tok_s_median": 464.8,
+    "wall_tok_s_median": 458.0,
+    "ttft_ms_median": 4.3,
+    "warnings": [
+      "prompt is 24 tokens; prefill_tok_s at this length measures launch overhead, not prefill throughput — use --prompt-file with ≥256 tokens for a prefill number"
+    ],
+    "note": "24-token prompt; prefill rate is launch-overhead-bound and not used as a throughput result"
+  },
+  "bench_511_token_prompt": {
+    "log": "D:\\models\\Qwen4-35B-A3B\\hipfire-win\\logs\\bench-0.8b-prefill-final.out.json",
+    "prompt_file": "benchmarks/prompts/ttft_511.txt",
+    "prompt_tokens": 511,
+    "prompt_md5": "7423e8940920082c6fa11576d23bc9a2",
+    "max_tokens": 64,
+    "runs": 3,
+    "warmups": 2,
+    "decode_tok_s": {
+      "median": 456.2,
+      "min": 448.3,
+      "max": 460.2
+    },
+    "prefill_tok_s": {
+      "median": 14479.7,
+      "min": 14327.3,
+      "max": 14738.2
+    },
+    "ttft_ms": {
+      "median": 35.3,
+      "min": 34.7,
+      "max": 35.7
+    },
+    "wall_tok_s": {
+      "median": 363.8,
+      "min": 360.7,
+      "max": 367.1
+    },
+    "warnings": [],
+    "spills": []
+  },
+  "http_serve": {
+    "health": "200 ok (native=true, n_ctx=4096)",
+    "GET_health": true,
+    "chat_request_with_thinking_disabled": {
+      "finish_reason": "stop",
+      "content": "17 + 25 = 42",
+      "prompt_tokens": 29,
+      "completion_tokens": 11
+    },
+    "note": "Detached serve on 127.0.0.1:11435 was exercised on the same-source build before the two upstream loader/offload commits were imported; the final rebuilt binary was revalidated with run and bench (0.8B and Qwen4). /health exposes an ephemeral local token, intentionally not recorded here. A default-thinking request consumed max_tokens inside reasoning; chat_template_kwargs.enable_thinking=false produced 17 + 25 = 42. hipfire stop exited 0 and the port/processes were gone.",
+    "post_stop": "health down; no daemon.exe/hipfire.exe left"
+  },
+  "hf_model_download": {
+    "qwen4-35b-a3b.mq4-xts-rtn-sym": {
+      "expected_bytes": 42735173656,
+      "expected_sha256": "cbae21ee96e340e5736ea59ccc65ce9c17eea33247942a0d693c22b345cb7d3c"
+    }
+  },
+  "updated_at": "2026-12-15T00:36:20+08:00",
+  "qwen4_35b_a3b": {
+    "artifact": {
+      "file": "D:\\models\\Qwen4-35B-A3B\\hipfire-win\\home\\models\\qwen4-35b-a3b.mq4-xts-rtn-sym",
+      "bytes": 42735173656,
+      "sha256": "cbae21ee96e340e5736ea59ccc65ce9c17eea33247942a0d693c22b345cb7d3c",
+      "sha256_matches_hf": true,
+      "hf": "hipfire-models/qwen4-35b-a3b@6fd7b3cf/qwen4-35b-a3b.mq4-xts-rtn-sym"
+    },
+    "first_attempt": {
+      "exit": 1,
+      "log": "D:\\models\\Qwen4-35B-A3B\\hipfire-win\\logs\\qwen4-first-run.err.log",
+      "error": "host-mapped allocation refused for layer 34 down_proj (143,654,912 B): HIP runtime was loaded without HSA_USERPTR_FOR_PAGED_MEM=0; the daemon normally sets the reclaim guard around Qwen4 host-mapped pages, local hipfire run reached it after HIP init",
+      "fix": "export HSA_USERPTR_FOR_PAGED_MEM=0 and GPU_PINNED_MIN_XFER_SIZE=100000 in env.ps1 before starting CLI/daemon"
+    },
+    "run_after_fix": {
+      "exit": 0,
+      "elapsed_including_load_sec": 32.0,
+      "result": {
+        "content": "42",
+        "tokens": 15,
+        "tok_s": 16.9,
+        "finish_reason": "stop"
+      },
+      "prompt": "What is 17 + 25? Reply with only the final number.",
+      "greedy": true,
+      "spec": "off",
+      "max_seq": 4096,
+      "kv": "auto -> legacy",
+      "placement_ar": "experts layers 0..34 in VRAM, 14 tensors (2.8 GiB) host-mapped, prefill chunk 1024",
+      "load_ms_from_log": 27559.9,
+      "log": {
+        "log": "D:\\models\\Qwen4-35B-A3B\\hipfire-win\\logs\\qwen4-run2.err.log",
+        "hipcc_runtime_compiles": 0,
+        "errors": 0,
+        "warnings_unplanned_kernel_lines": 67
+      }
+    },
+    "bench_ar_off": {
+      "command": "bench <artifact> --runs 3 --warmups 2 --max-tokens 64 --min-tokens 64 --spec off --max-seq 4096 --backend noslots --workload stateless --json",
+      "prompt_tokens": 35,
+      "prompt_md5": "d94d3115a3001f08a654d91461d6bdc4",
+      "samples": {
+        "decode": [
+          36.8,
+          36.4,
+          37.0
+        ],
+        "prefill": [
+          211.6,
+          208.0,
+          209.3
+        ],
+        "wall": [
+          33.6,
+          33.2,
+          33.7
+        ],
+        "ttft_ms": [
+          165.4,
+          168.3,
+          167.3
+        ]
+      },
+      "decode_tok_s_median": 36.8,
+      "wall_tok_s_median": 33.6,
+      "ttft_ms_median": 167.3,
+      "warnings": [
+        "prompt is 35 tokens; prefill_tok_s at this length measures launch overhead, not prefill throughput — use --prompt-file with ≥256 tokens for a prefill number"
+      ],
+      "log": {
+        "log": "D:\\models\\Qwen4-35B-A3B\\hipfire-win\\logs\\bench-qwen4-ar.err.log",
+        "hipcc_runtime_compiles": 0,
+        "errors": 0,
+        "warnings_unplanned_kernel_lines": 67
+      },
+      "placement": "experts: layers 0..34 in VRAM, 14 tensors (2.8 GiB) host-mapped"
+    },
+    "bench_auto_mtp_short": {
+      "command": "same, --spec auto",
+      "prompt_tokens": 35,
+      "prompt_md5": "d94d3115a3001f08a654d91461d6bdc4",
+      "samples": {
+        "decode": [
+          52.5,
+          50.8,
+          46.3
+        ],
+        "prefill": [
+          227.6,
+          0.0,
+          223.6
+        ],
+        "wall": [
+          46.6,
+          50.8,
+          41.6
+        ],
+        "ttft_ms": [
+          153.7,
+          0.5,
+          156.5
+        ]
+      },
+      "decode_tok_s_median": 50.8,
+      "spec_route": [
+        "mtp",
+        "mtp",
+        "mtp"
+      ],
+      "spec_tau": [
+        1.63,
+        1.52,
+        1.33
+      ],
+      "warnings": [
+        "prompt is 35 tokens; prefill_tok_s at this length measures launch overhead, not prefill throughput — use --prompt-file with ≥256 tokens for a prefill number"
+      ],
+      "log": {
+        "log": "D:\\models\\Qwen4-35B-A3B\\hipfire-win\\logs\\bench-qwen4-mtp.err.log",
+        "hipcc_runtime_compiles": 1,
+        "errors": 0,
+        "warnings_unplanned_kernel_lines": 101
+      },
+      "placement": "experts: layers 0..33 in VRAM, 16 tensors (3.2 GiB) host-mapped",
+      "note": "35-token prompt: prefill number is launch-overhead-bound; one of three prefill samples hit cache (0.0). First MTP use compiled gemv_mq4g256v2_moe_gate_up_k8_indexed_batched once with hipcc; the next MTP run had zero runtime compiles."
+    },
+    "bench_auto_mtp_511": {
+      "command": "same, --prompt-file ttft_511.txt, --spec auto",
+      "prompt_tokens": 522,
+      "prompt_md5": "7423e8940920082c6fa11576d23bc9a2",
+      "samples": {
+        "decode": [
+          51.8,
+          50.9,
+          51.7
+        ],
+        "prefill": [
+          1091.7,
+          0.0,
+          1090.7
+        ],
+        "wall": [
+          37.3,
+          50.9,
+          37.3
+        ],
+        "ttft_ms": [
+          478.2,
+          0.5,
+          478.6
+        ]
+      },
+      "decode_tok_s_median": 51.7,
+      "spec_tau": [
+        1.63,
+        1.63,
+        1.63
+      ],
+      "warnings": [],
+      "log": {
+        "log": "D:\\models\\Qwen4-35B-A3B\\hipfire-win\\logs\\bench-qwen4-mtp-511.err.log",
+        "hipcc_runtime_compiles": 0,
+        "errors": 0,
+        "warnings_unplanned_kernel_lines": 109
+      },
+      "placement": "experts: layers 0..33 in VRAM, 16 tensors (3.2 GiB) host-mapped",
+      "note": "Repeated identical prompt: two measured prefills were about 1090.7 and 1091.7 tok/s (TTFT 478.2/478.6 ms); the other sample reports 0.0 / 0.5 ms from cache. Do not quote the aggregate median as three independent cold prefills."
+    }
+  },
+  "conclusion": "Native Windows build and real gfx1100 inference work for both a known-good 0.8B model and the official Qwen4-35B-A3B MQ4-XTS-RTN-SYM artifact. Qwen4 only fits with host-mapped routed experts on this 20 GB card and currently runs at experimental speed (AR 36.8 tok/s, native MTP 50.8-51.7 tok/s, two real 511-token prefill samples ~1091 tok/s). This beta snapshot is not a replacement for production Strata."
+}

@@ -1,5 +1,10 @@
 # Hipfire 社区动向速报（2026-12-14）
 
+> **后续：** 2026-12-15 已按用户要求另建 `hipfire-win\` 做了原生 Windows 实机部署，
+> Rust MSVC 编译、409 内核预编译、0.8B 与官方 Qwen4-35B-A3B 均跑通。结果与补丁见
+> [HIPFIRE-WINDOWS-DEPLOY-2026-12-15.md](HIPFIRE-WINDOWS-DEPLOY-2026-12-15.md)。
+> 下文的社区状态仍是 12-14 快照；生产选型结论未变。
+
 时点：2026-12-14 23:55（Asia/Shanghai）。公开页面的星标、提交号与 PR 状态都会继续变化。
 
 ## 结论
