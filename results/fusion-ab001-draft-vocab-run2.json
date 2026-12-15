@@ -1,0 +1,314 @@
+{
+  "experiment": "FUSION-001",
+  "hypothesis": "draft vocab subset speeds up Qwen4 MTP decode",
+  "source": "HIPFIRE: gfx1100 dense-27B MTP draft row subset; STRATA: existing native draft_vocab support",
+  "note": "A/B screen, greedy, production model/exe. Representative prompts include Chinese. Not a language-general acceptance claim.",
+  "order": [
+    "B",
+    "A"
+  ],
+  "arms": {
+    "B": {
+      "label": "production + STRATA_MTP_DRAFT_VOCAB (106,299-id general subset)",
+      "extra_env": {
+        "STRATA_MTP_DRAFT_VOCAB": "D:/models/Qwen4-35B-A3B/strata-fusion/assets/qwen4-draft-vocab-general.bin"
+      },
+      "port": 8185,
+      "failed": false,
+      "runs": {
+        "prose2k-a": {
+          "ok": true,
+          "wall_s": 1.867,
+          "completion_tokens": 256,
+          "decode_tps": 186.6,
+          "prompt_tps": 3065.3,
+          "predicted_n": 256,
+          "predicted_ms": 1371.8,
+          "draft_n": 253,
+          "draft_n_accepted": 161,
+          "answer_head": "The user has given a long block of random Greek-letter words that look like LLM inference/training terminology. They ask"
+        },
+        "prose2k-b": {
+          "ok": true,
+          "wall_s": 1.967,
+          "completion_tokens": 256,
+          "decode_tps": 173.2,
+          "prompt_tps": 3122.5,
+          "predicted_n": 256,
+          "predicted_ms": 1478.4,
+          "draft_n": 300,
+          "draft_n_accepted": 150,
+          "answer_head": "The user has given a long block of random Greek-letter words that are all machine learning / LLM infrastructure terms. T"
+        },
+        "code": {
+          "ok": true,
+          "wall_s": 2.193,
+          "completion_tokens": 384,
+          "decode_tps": 188.4,
+          "prompt_tps": 235.1,
+          "predicted_n": 384,
+          "predicted_ms": 2038.3,
+          "draft_n": 420,
+          "draft_n_accepted": 240,
+          "answer_head": "The user wants a Python function that merges two sorted lists, plus an explanation of complexity. Straightforward techni"
+        },
+        "zh-code": {
+          "ok": true,
+          "wall_s": 1.664,
+          "completion_tokens": 256,
+          "decode_tps": 170.4,
+          "prompt_tps": 260.5,
+          "predicted_n": 256,
+          "predicted_ms": 1502.2,
+          "draft_n": 318,
+          "draft_n_accepted": 149,
+          "answer_head": "## 一句话总结\n\n**迭代器（Iterator）是一个\"协议/接口\"，生成器（Generator）是实现The user asks in Chinese to explain the difference between Python g"
+        },
+        "zh-prose": {
+          "ok": true,
+          "wall_s": 2.056,
+          "completion_tokens": 256,
+          "decode_tps": 135.6,
+          "prompt_tps": 251.5,
+          "predicted_n": 256,
+          "predicted_ms": 1888.4,
+          "draft_n": 393,
+          "draft_n_accepted": 120,
+          "answer_head": "冬天的清晨来得迟。天还没有全亮，城市泡在一层薄薄的青灰色里，像一块没洗干净的玻璃。风是干的，刮在脸上有轻微的刺痛，呼吸时能看见一团团白气，升起，又散掉。\n\n街道还醒得很早。路灯是最后熄的一批灯，昏黄的光落在结了霜的人行道上，照出一层细白的碎"
+        }
+      },
+      "health_s": 16.1,
+      "draft_log_lines": [
+        "strata mtp: draft head over 106299 tokens (170.3 MiB)"
+      ],
+      "warmup": {
+        "ok": true,
+        "wall_s": 1.33,
+        "completion_tokens": 128,
+        "decode_tps": 164.6,
+        "prompt_tps": 2719.8,
+        "predicted_n": 128,
+        "predicted_ms": 777.8,
+        "draft_n": 125,
+        "draft_n_accepted": 73,
+        "answer_head": "The user has given a long block of Greek-letter words that look like LLM inference terminology (prefill, decode, KV cach"
+      },
+      "summary": {
+        "prose2k-a": {
+          "n_ok": 1,
+          "n_total": 1,
+          "decode_median": 186.6,
+          "decode_samples": [
+            186.6
+          ],
+          "draft_accepted": 161,
+          "draft_total": 253,
+          "draft_accept_rate": 0.6364,
+          "completion_tokens": 256
+        },
+        "prose2k-b": {
+          "n_ok": 1,
+          "n_total": 1,
+          "decode_median": 173.2,
+          "decode_samples": [
+            173.2
+          ],
+          "draft_accepted": 150,
+          "draft_total": 300,
+          "draft_accept_rate": 0.5,
+          "completion_tokens": 256
+        },
+        "code": {
+          "n_ok": 1,
+          "n_total": 1,
+          "decode_median": 188.4,
+          "decode_samples": [
+            188.4
+          ],
+          "draft_accepted": 240,
+          "draft_total": 420,
+          "draft_accept_rate": 0.5714,
+          "completion_tokens": 384
+        },
+        "zh-code": {
+          "n_ok": 1,
+          "n_total": 1,
+          "decode_median": 170.4,
+          "decode_samples": [
+            170.4
+          ],
+          "draft_accepted": 149,
+          "draft_total": 318,
+          "draft_accept_rate": 0.4686,
+          "completion_tokens": 256
+        },
+        "zh-prose": {
+          "n_ok": 1,
+          "n_total": 1,
+          "decode_median": 135.6,
+          "decode_samples": [
+            135.6
+          ],
+          "draft_accepted": 120,
+          "draft_total": 393,
+          "draft_accept_rate": 0.3053,
+          "completion_tokens": 256
+        }
+      },
+      "nonfinite_lines": 0,
+      "overall": {
+        "decode_median": 173.2,
+        "decode_mean": 170.84
+      }
+    },
+    "A": {
+      "label": "production config (full draft head)",
+      "extra_env": {},
+      "port": 8184,
+      "failed": false,
+      "runs": {
+        "prose2k-a": {
+          "ok": true,
+          "wall_s": 1.923,
+          "completion_tokens": 256,
+          "decode_tps": 177.0,
+          "prompt_tps": 3086.0,
+          "predicted_n": 256,
+          "predicted_ms": 1446.7,
+          "draft_n": 270,
+          "draft_n_accepted": 160,
+          "answer_head": "The user has given a long block of random Greek-letter words that look like ML/LLM infrastructure terminology. They ask "
+        },
+        "prose2k-b": {
+          "ok": true,
+          "wall_s": 1.932,
+          "completion_tokens": 256,
+          "decode_tps": 175.4,
+          "prompt_tps": 3130.5,
+          "predicted_n": 256,
+          "predicted_ms": 1459.2,
+          "draft_n": 266,
+          "draft_n_accepted": 158,
+          "answer_head": "The user has given a long block of random Greek-letter words that are all ML/LLM infrastructure jargon terms. They ask: "
+        },
+        "code": {
+          "ok": true,
+          "wall_s": 2.184,
+          "completion_tokens": 384,
+          "decode_tps": 189.0,
+          "prompt_tps": 241.1,
+          "predicted_n": 384,
+          "predicted_ms": 2031.9,
+          "draft_n": 384,
+          "draft_n_accepted": 249,
+          "answer_head": "The user wants a Python function that merges two sorted lists, plus an explanation of complexity. Straightforward techni"
+        },
+        "zh-code": {
+          "ok": true,
+          "wall_s": 1.831,
+          "completion_tokens": 256,
+          "decode_tps": 153.2,
+          "prompt_tps": 261.5,
+          "predicted_n": 256,
+          "predicted_ms": 1671.4,
+          "draft_n": 295,
+          "draft_n_accepted": 143,
+          "answer_head": "The user asks in Chinese to explain the difference between Python generators and iterators, with a short code example. I"
+        },
+        "zh-prose": {
+          "ok": true,
+          "wall_s": 2.113,
+          "completion_tokens": 256,
+          "decode_tps": 130.2,
+          "prompt_tps": 263.2,
+          "predicted_n": 256,
+          "predicted_ms": 1965.5,
+          "draft_n": 306,
+          "draft_n_accepted": 123,
+          "answer_head": "冬天的清晨来得迟。天刚蒙蒙亮，玻璃上还蒙着一层薄薄的白霜，窗外的楼群只剩下淡青色的轮廓。空气是清冽的，吸一口，肺腑里像被轻轻洗过一遍。\n\n街道还没醒透。路灯尚未熄灭，昏黄的光落在结了霜的路面上，照出一小片毛茸茸的亮。偶尔有一辆车驶过，轮胎压"
+        }
+      },
+      "health_s": 16.2,
+      "draft_log_lines": [],
+      "warmup": {
+        "ok": true,
+        "wall_s": 1.369,
+        "completion_tokens": 128,
+        "decode_tps": 158.8,
+        "prompt_tps": 2758.6,
+        "predicted_n": 128,
+        "predicted_ms": 806.2,
+        "draft_n": 122,
+        "draft_n_accepted": 74,
+        "answer_head": "The user has given a long block of Greek-letter words — essentially random token soup, resembling LLM inference terminol"
+      },
+      "summary": {
+        "prose2k-a": {
+          "n_ok": 1,
+          "n_total": 1,
+          "decode_median": 177.0,
+          "decode_samples": [
+            177.0
+          ],
+          "draft_accepted": 160,
+          "draft_total": 270,
+          "draft_accept_rate": 0.5926,
+          "completion_tokens": 256
+        },
+        "prose2k-b": {
+          "n_ok": 1,
+          "n_total": 1,
+          "decode_median": 175.4,
+          "decode_samples": [
+            175.4
+          ],
+          "draft_accepted": 158,
+          "draft_total": 266,
+          "draft_accept_rate": 0.594,
+          "completion_tokens": 256
+        },
+        "code": {
+          "n_ok": 1,
+          "n_total": 1,
+          "decode_median": 189.0,
+          "decode_samples": [
+            189.0
+          ],
+          "draft_accepted": 249,
+          "draft_total": 384,
+          "draft_accept_rate": 0.6484,
+          "completion_tokens": 384
+        },
+        "zh-code": {
+          "n_ok": 1,
+          "n_total": 1,
+          "decode_median": 153.2,
+          "decode_samples": [
+            153.2
+          ],
+          "draft_accepted": 143,
+          "draft_total": 295,
+          "draft_accept_rate": 0.4847,
+          "completion_tokens": 256
+        },
+        "zh-prose": {
+          "n_ok": 1,
+          "n_total": 1,
+          "decode_median": 130.2,
+          "decode_samples": [
+            130.2
+          ],
+          "draft_accepted": 123,
+          "draft_total": 306,
+          "draft_accept_rate": 0.402,
+          "completion_tokens": 256
+        }
+      },
+      "nonfinite_lines": 0,
+      "overall": {
+        "decode_median": 175.4,
+        "decode_mean": 164.96
+      }
+    }
+  }
+}
