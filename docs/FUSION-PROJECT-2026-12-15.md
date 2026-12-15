@@ -125,10 +125,35 @@ pcie_frac置0（miss全由CPU pool算）、设备上规划hit组，去掉host pl
   在 `__HIPCC__` 下直接返回false；先32K profile/微基准，再决定写WMMA split-K HIP原型。
   详报融合项目 `docs/FUSION-008-DEVICE-HITS.md`。
 
+### 后续轮次（同日）：先量 attention，未盲目写 kernel；发射融合尝试不晋升
+
+- **FUSION-003量化后暂缓。** 校正前提：`qsa_decode_attn_batch`本身已按64-cell
+  `attn_chunk_q8_v3_kernel`分块写partial再merge，是有split-K的；CUDA-only的
+  `qsa_decode_attn_split`只是另一种int8 mma路径。gfx11源码已有hi+lo FP16 WMMA的
+  prompt attention（`prompt_attn_wmma_*`，含pair/quad），但不服务小T verify。实测
+  当前56env配置在5.76K/22.84K实际token上下文：窗口14.23/14.93ms，其中10个QSA层的
+  `attention`仅0.39/0.41ms（22.84K时**2.7%窗口**）；即便全免费，吞吐上限约**+2.8%**。
+  QSA top-k=2048使它在32K不会像dense27B全注意力那样爆发，Hipfire +24–27%不可外推。
+  故暂不写整套WMMA小T packed/partial kernel，等非top-k/更长上下文使占比≥10%再评。
+  原始 `strata-fusion/results/fusion-002-profile-engine-long.log`，详报融合项目
+  `docs/FUSION-003-ATTENTION-ROI.md`。profile开关会降速，仅用各stage绝对份额。
+- **FUSION-009（FUSE_WAIT/FUSE_HITS/QFUSE_HC单独打开）未晋升。** RDNA23 master里
+  带这些发射融合，但本fork现役没有；3prompt初筛 A182.70、E(FUSE_WAIT)186.93、
+  G(两者)185.73、H(+QFUSE_HC)187.13看似+1.7～2.4%，10prompt块则 A185.39、
+  E182.44(−1.59%)、G171.14(−7.69%)、H184.57(−0.44%)；early gains消失，不能把单轮
+  的MTP接受/输出差异归因给融合。原始 `fusion-009-fusions-screen1-A-EFGH.json` /
+  `fusion-009-fusions-tenprompt1-A-EGH.json`，详报融合项目
+  `docs/FUSION-009-FUSION-FLAGS-NO-GO.md`。没有写根配置。
+- 至此FUSION-002原有“待移植int8 GEMV”已确认为现役；FUSION-001/008是两项经独立
+  进程与统计验证的现役收益，FUSION-003/007/009有明确数据后止损/否决；后续真正值得
+  投入的是现役已用dp4a的routed-expert内核级微基准（persistent grid、nontemporal
+  load ring等），源码分支仍干净，未有未经验证的开关进生产。
+
 ## 生产状态
 
-FUSION-001+008现役。为A/B暂停8081后已于10:56恢复；重启/验证日志在
-`strata-fusion/results/`，health `loaded:true`，`_verify_service.py` exit0（decode189.6 tok/s、
-drafts240/371、视觉Red,Green,Blue,Yellow）；8184–8187端口/临时引擎已清理；含密钥临时
-config已删除且不入库。引擎源码与exe未改（SHA-256 `63f06909…66014776`），回退只需恢复
+FUSION-001+008现役。为A/B/profile暂停8081后已恢复；重启/验证日志在
+`strata-fusion/results/`，health `loaded:true`。（FUSION-008复测 decode189.6 tok/s、
+drafts240/371、视觉Red,Green,Blue,Yellow；后续profile/筛选后再次重启health通过。）
+8184–8191端口/临时引擎已清理；含密钥临时config已删除且不入库。引擎源码与exe未改
+（SHA-256 `63f06909…66014776`），回退只需恢复
 配置并重启。项目、证据、脚本、结果和待办在 `D:\models\Qwen4-35B-A3B\strata-fusion\README.md`。

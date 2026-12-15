@@ -41,6 +41,11 @@ exit0、decode189.6 tok/s、视觉四色正确。边界：收益依赖高缓存�
 [FUSION-PROJECT-2026-12-15.md](docs/FUSION-PROJECT-2026-12-15.md) 与融合项目
 `strata-fusion/docs/FUSION-008-DEVICE-HITS.md`。
 
+**同日后续评估**：22.84K实际token上下文的profile显示10个QSA层attention合计仅
+0.41ms / 14.93ms窗口（2.7%），split-K已存在，缺的小T WMMA版本即使全免费也只约
++2.8%上限，故FUSION-003暂缓；逐项试 `FUSE_WAIT/FUSE_HITS/QFUSE_HC` 在10-prompt块
+无稳定收益（−0.44%～−7.69%），未写配置（FUSION-009）。现役配置/源码未因这两项改动。
+
 ## 实测
 
 单槽、并发 1、SSE 流式，每档 1 次预热 + 5 次计分，每次请求唯一 prompt。`scripts/bench-metrics.py`。
