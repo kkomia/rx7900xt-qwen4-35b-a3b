@@ -1,0 +1,599 @@
+{
+  "experiment": "FUSION-001",
+  "hypothesis": "draft vocab subset speeds up Qwen4 MTP decode",
+  "source": "HIPFIRE: gfx1100 dense-27B MTP draft row subset; STRATA: existing native draft_vocab support",
+  "workload_set": "promotion1",
+  "note": "A/B, greedy, production model/exe. Representative prompts include Chinese. Not a language-general acceptance claim.",
+  "order": [
+    "B",
+    "A"
+  ],
+  "arms": {
+    "B": {
+      "label": "production + STRATA_MTP_DRAFT_VOCAB (106,299-id general subset)",
+      "extra_env": {
+        "STRATA_MTP_DRAFT_VOCAB": "D:/models/Qwen4-35B-A3B/strata-fusion/assets/qwen4-draft-vocab-general.bin"
+      },
+      "port": 8185,
+      "failed": false,
+      "runs": {
+        "en-explain": {
+          "ok": true,
+          "wall_s": 1.768,
+          "completion_tokens": 256,
+          "decode_tps": 162.6,
+          "prompt_tps": 222.1,
+          "predicted_n": 256,
+          "predicted_ms": 1574.9,
+          "draft_n": 268,
+          "draft_n_accepted": 144,
+          "answer_head": "The user wants an explanation of TCP congestion control in about 250 words. Let me write a clear, accurate, concise expl",
+          "answer_chars": 968,
+          "answer_sha256": "d25c12893f79501e566af7721432451eb8a93b124ae7aa729d8a492c56d35721"
+        },
+        "en-sql": {
+          "ok": true,
+          "wall_s": 1.478,
+          "completion_tokens": 256,
+          "decode_tps": 194.3,
+          "prompt_tps": 259.8,
+          "predicted_n": 256,
+          "predicted_ms": 1317.7,
+          "draft_n": 249,
+          "draft_n_accepted": 164,
+          "answer_head": "## Query\n\n```sql\nSELECT\n    c.customer_id,\n    c.name,\n    SUM(o.total_amount) AS total_order_value\nFROM customers c\nJOI",
+          "answer_chars": 1038,
+          "answer_sha256": "20769cf56a8878ea3778bd7f912586cd4262c65c03977fadaf5fb2c60ef49a09"
+        },
+        "en-story": {
+          "ok": true,
+          "wall_s": 1.781,
+          "completion_tokens": 256,
+          "decode_tps": 159.2,
+          "prompt_tps": 264.9,
+          "predicted_n": 256,
+          "predicted_ms": 1608.3,
+          "draft_n": 255,
+          "draft_n_accepted": 139,
+          "answer_head": "The user wants a short story about a lighthouse keeper who discovers a message in a bottle. Let me write something liter",
+          "answer_chars": 1063,
+          "answer_sha256": "a3c3bb64c49dc8593dd2dfacb0b64c2d04ce76d3a6611c6cae99a914c6dac0ad"
+        },
+        "zh-https": {
+          "ok": true,
+          "wall_s": 1.706,
+          "completion_tokens": 256,
+          "decode_tps": 164.6,
+          "prompt_tps": 256.1,
+          "predicted_n": 256,
+          "predicted_ms": 1555.4,
+          "draft_n": 262,
+          "draft_n_accepted": 145,
+          "answer_head": "The user asks in Chinese to explain the HTTPS handshake process and the role of certificates. I should give a clear, str",
+          "answer_chars": 720,
+          "answer_sha256": "cd1091cb4d10a86ce0ed772f76e6f611b08f2393fa401532f58685dfb9705440"
+        },
+        "zh-sort": {
+          "ok": true,
+          "wall_s": 1.477,
+          "completion_tokens": 256,
+          "decode_tps": 193.9,
+          "prompt_tps": 271.6,
+          "predicted_n": 256,
+          "predicted_ms": 1320.4,
+          "draft_n": 249,
+          "draft_n_accepted": 163,
+          "answer_head": "# 快速排序（Quicksort）原理\n\n## 一、核心思想：分治（Divide and Conquer）\n\n快速排序的基本思路是：**选一个\"基准值\"（pivot），把数组分成两半，左边都比基准小，右边都比基准大，然后递归处理左右两半。*",
+          "answer_chars": 732,
+          "answer_sha256": "f093b4f6b52ad39746b02bc420a8568f874d5b790f8fbb2dc0c960c8161dc43e"
+        },
+        "zh-autumn": {
+          "ok": true,
+          "wall_s": 1.471,
+          "completion_tokens": 256,
+          "decode_tps": 193.3,
+          "prompt_tps": 264.6,
+          "predicted_n": 256,
+          "predicted_ms": 1324.7,
+          "draft_n": 251,
+          "draft_n_accepted": 162,
+          "answer_head": "The user asks for a七言绝句 (seven-character quatrain) about autumn, plus a one or two sentence explanation of the imagery/m",
+          "answer_chars": 573,
+          "answer_sha256": "22bb79481ab88fb83eb45cf4061785dcb0923c45a138c9a8ff1c6e21845a0e64"
+        },
+        "code-rust": {
+          "ok": true,
+          "wall_s": 2.073,
+          "completion_tokens": 320,
+          "decode_tps": 167.1,
+          "prompt_tps": 268.9,
+          "predicted_n": 320,
+          "predicted_ms": 1915.2,
+          "draft_n": 326,
+          "draft_n_accepted": 183,
+          "answer_head": "The user wants a Rust implementation of binary search, complexity analysis, and the main correctness pitfall. Let me wri",
+          "answer_chars": 1172,
+          "answer_sha256": "baeca34343187b71f1c99b17e1a27a029275d54aa94dbea294e70f32f4bb4d8a"
+        },
+        "math-train": {
+          "ok": true,
+          "wall_s": 1.459,
+          "completion_tokens": 256,
+          "decode_tps": 212.0,
+          "prompt_tps": 280.3,
+          "predicted_n": 256,
+          "predicted_ms": 1207.8,
+          "draft_n": 222,
+          "draft_n_accepted": 171,
+          "answer_head": "## Setting Up\n\nAverage speed is **total distance ÷ total time** — *not* the average of the two speeds.\n\n$$v_{avg} = \\fra",
+          "answer_chars": 616,
+          "answer_sha256": "fca36f70961aa2a040bf64d2b08d24bd15a8571299371414216f2b20ea558e63"
+        },
+        "ctx8k": {
+          "ok": true,
+          "wall_s": 2.177,
+          "completion_tokens": 128,
+          "decode_tps": 157.0,
+          "prompt_tps": 4287.3,
+          "predicted_n": 128,
+          "predicted_ms": 815.1,
+          "draft_n": 128,
+          "draft_n_accepted": 71,
+          "answer_head": "The user has given a huge block of random Greek-letter tokens — essentially gibberish word salad. They ask to \"Summarise",
+          "answer_chars": 567,
+          "answer_sha256": "fd84b15a80ffd70cd2a49e0d477166cb6aa9437a2e6f3ad25257cda5652ac3c4"
+        },
+        "ctx32k": {
+          "ok": true,
+          "wall_s": 5.745,
+          "completion_tokens": 128,
+          "decode_tps": 162.9,
+          "prompt_tps": 4648.2,
+          "predicted_n": 128,
+          "predicted_ms": 785.8,
+          "draft_n": 144,
+          "draft_n_accepted": 75,
+          "answer_head": "The user has given a huge block of random Greek-letter words that look like ML/LLM infrastructure terminology (embedding",
+          "answer_chars": 567,
+          "answer_sha256": "0b93af31ae7982b1f816a56e1c73cf56e33730c699a6643b8e835af7fce4e85e"
+        }
+      },
+      "health_s": 16.1,
+      "draft_log_lines": [
+        "strata mtp: draft head over 106299 tokens (170.3 MiB)"
+      ],
+      "warmup": {
+        "ok": true,
+        "wall_s": 1.35,
+        "completion_tokens": 128,
+        "decode_tps": 157.9,
+        "prompt_tps": 2781.2,
+        "predicted_n": 128,
+        "predicted_ms": 810.5,
+        "draft_n": 121,
+        "draft_n_accepted": 71,
+        "answer_head": "The user has given a long list of random Greek-letter tokens — essentially noise. They ask to \"Summarise the text above ",
+        "answer_chars": 582,
+        "answer_sha256": "ae8f3003aed7f5d74214289e634de3e992a04b3c2898bf27b932b760cc10b34b"
+      },
+      "summary": {
+        "en-explain": {
+          "n_ok": 1,
+          "n_total": 1,
+          "decode_median": 162.6,
+          "decode_samples": [
+            162.6
+          ],
+          "draft_accepted": 144,
+          "draft_total": 268,
+          "draft_accept_rate": 0.5373,
+          "completion_tokens": 256
+        },
+        "en-sql": {
+          "n_ok": 1,
+          "n_total": 1,
+          "decode_median": 194.3,
+          "decode_samples": [
+            194.3
+          ],
+          "draft_accepted": 164,
+          "draft_total": 249,
+          "draft_accept_rate": 0.6586,
+          "completion_tokens": 256
+        },
+        "en-story": {
+          "n_ok": 1,
+          "n_total": 1,
+          "decode_median": 159.2,
+          "decode_samples": [
+            159.2
+          ],
+          "draft_accepted": 139,
+          "draft_total": 255,
+          "draft_accept_rate": 0.5451,
+          "completion_tokens": 256
+        },
+        "zh-https": {
+          "n_ok": 1,
+          "n_total": 1,
+          "decode_median": 164.6,
+          "decode_samples": [
+            164.6
+          ],
+          "draft_accepted": 145,
+          "draft_total": 262,
+          "draft_accept_rate": 0.5534,
+          "completion_tokens": 256
+        },
+        "zh-sort": {
+          "n_ok": 1,
+          "n_total": 1,
+          "decode_median": 193.9,
+          "decode_samples": [
+            193.9
+          ],
+          "draft_accepted": 163,
+          "draft_total": 249,
+          "draft_accept_rate": 0.6546,
+          "completion_tokens": 256
+        },
+        "zh-autumn": {
+          "n_ok": 1,
+          "n_total": 1,
+          "decode_median": 193.3,
+          "decode_samples": [
+            193.3
+          ],
+          "draft_accepted": 162,
+          "draft_total": 251,
+          "draft_accept_rate": 0.6454,
+          "completion_tokens": 256
+        },
+        "code-rust": {
+          "n_ok": 1,
+          "n_total": 1,
+          "decode_median": 167.1,
+          "decode_samples": [
+            167.1
+          ],
+          "draft_accepted": 183,
+          "draft_total": 326,
+          "draft_accept_rate": 0.5613,
+          "completion_tokens": 320
+        },
+        "math-train": {
+          "n_ok": 1,
+          "n_total": 1,
+          "decode_median": 212.0,
+          "decode_samples": [
+            212.0
+          ],
+          "draft_accepted": 171,
+          "draft_total": 222,
+          "draft_accept_rate": 0.7703,
+          "completion_tokens": 256
+        },
+        "ctx8k": {
+          "n_ok": 1,
+          "n_total": 1,
+          "decode_median": 157.0,
+          "decode_samples": [
+            157.0
+          ],
+          "draft_accepted": 71,
+          "draft_total": 128,
+          "draft_accept_rate": 0.5547,
+          "completion_tokens": 128
+        },
+        "ctx32k": {
+          "n_ok": 1,
+          "n_total": 1,
+          "decode_median": 162.9,
+          "decode_samples": [
+            162.9
+          ],
+          "draft_accepted": 75,
+          "draft_total": 144,
+          "draft_accept_rate": 0.5208,
+          "completion_tokens": 128
+        }
+      },
+      "nonfinite_lines": 0,
+      "overall": {
+        "decode_median": 165.85,
+        "decode_mean": 176.69
+      }
+    },
+    "A": {
+      "label": "production config (full draft head)",
+      "extra_env": {},
+      "port": 8184,
+      "failed": false,
+      "runs": {
+        "en-explain": {
+          "ok": true,
+          "wall_s": 1.671,
+          "completion_tokens": 256,
+          "decode_tps": 171.1,
+          "prompt_tps": 214.9,
+          "predicted_n": 256,
+          "predicted_ms": 1496.6,
+          "draft_n": 265,
+          "draft_n_accepted": 160,
+          "answer_head": "The user wants an explanation of TCP congestion control in about 250 words. Let me write a clear, accurate, concise expl",
+          "answer_chars": 1033,
+          "answer_sha256": "4b7b063f4520684aa0e250e8ea5d9b9dcf82d063613d9286aff5a8542adbdd6a"
+        },
+        "en-sql": {
+          "ok": true,
+          "wall_s": 1.591,
+          "completion_tokens": 256,
+          "decode_tps": 180.6,
+          "prompt_tps": 261.6,
+          "predicted_n": 256,
+          "predicted_ms": 1417.6,
+          "draft_n": 252,
+          "draft_n_accepted": 165,
+          "answer_head": "The user wants a SQL query returning top 5 customers by total order value, plus a brief explanation. I should provide a ",
+          "answer_chars": 1036,
+          "answer_sha256": "ca3b6e51b040a4ba07725bf7246eb49bfa1b7bc1a4752ea25a53c7834be24dd3"
+        },
+        "en-story": {
+          "ok": true,
+          "wall_s": 1.812,
+          "completion_tokens": 256,
+          "decode_tps": 154.2,
+          "prompt_tps": 261.6,
+          "predicted_n": 256,
+          "predicted_ms": 1660.6,
+          "draft_n": 277,
+          "draft_n_accepted": 146,
+          "answer_head": "The user wants a short story about a lighthouse keeper who discovers a message in a bottle. Let me write something liter",
+          "answer_chars": 1105,
+          "answer_sha256": "408a6d38b858f9b3dece7278cc16f3e03e3599fbdb554fd3f07627b9f20d8d30"
+        },
+        "zh-https": {
+          "ok": true,
+          "wall_s": 1.83,
+          "completion_tokens": 256,
+          "decode_tps": 152.7,
+          "prompt_tps": 253.2,
+          "predicted_n": 256,
+          "predicted_ms": 1677.0,
+          "draft_n": 271,
+          "draft_n_accepted": 145,
+          "answer_head": "The user asks in Chinese to explain the HTTPS handshake process and the role of certificates. I should give a clear, str",
+          "answer_chars": 1002,
+          "answer_sha256": "f2279386ff1b2c85ca578ad2292b348a89f9def1848f1de70fbf4e3b6dff57ba"
+        },
+        "zh-sort": {
+          "ok": true,
+          "wall_s": 1.56,
+          "completion_tokens": 256,
+          "decode_tps": 181.0,
+          "prompt_tps": 265.4,
+          "predicted_n": 256,
+          "predicted_ms": 1414.7,
+          "draft_n": 252,
+          "draft_n_accepted": 164,
+          "answer_head": "# 快速排序（Quicksort）原理\n\n## 一、核心思想：分治（Divide and Conquer）\n\n快速排序的思路可以概括为三步：\n\n1. **选基准（pivot）**：从数组中挑出一个元素作为\"基准值\"。\n2. **分区（par",
+          "answer_chars": 736,
+          "answer_sha256": "b809bc7ea2f3e685fc7dbe237840e54d36c4ddd6645698e92eed0329a182fbba"
+        },
+        "zh-autumn": {
+          "ok": true,
+          "wall_s": 1.6,
+          "completion_tokens": 256,
+          "decode_tps": 176.1,
+          "prompt_tps": 264.3,
+          "predicted_n": 256,
+          "predicted_ms": 1453.8,
+          "draft_n": 243,
+          "draft_n_accepted": 163,
+          "answer_head": "The user asks for a七言绝句 (seven-character quatrain) about autumn, plus a one or two sentence explanation of the imagery/m",
+          "answer_chars": 530,
+          "answer_sha256": "f6318d555441c49ef38b5e4107d32e8dc399ad66457d7e19498bc5c71ceba598"
+        },
+        "code-rust": {
+          "ok": true,
+          "wall_s": 1.968,
+          "completion_tokens": 320,
+          "decode_tps": 176.7,
+          "prompt_tps": 270.5,
+          "predicted_n": 320,
+          "predicted_ms": 1811.0,
+          "draft_n": 312,
+          "draft_n_accepted": 202,
+          "answer_head": "The user wants a Rust implementation of binary search, complexity analysis, and the main correctness pitfall. Let me wri",
+          "answer_chars": 1156,
+          "answer_sha256": "70c15b9a7a8ccd7d403f49b88100f0059b436cc49fa826c3b7ba8bbdbbf9ca16"
+        },
+        "math-train": {
+          "ok": true,
+          "wall_s": 1.462,
+          "completion_tokens": 256,
+          "decode_tps": 207.9,
+          "prompt_tps": 280.7,
+          "predicted_n": 256,
+          "predicted_ms": 1231.5,
+          "draft_n": 221,
+          "draft_n_accepted": 176,
+          "answer_head": "## Setting Up\n\nAverage speed is **total distance ÷ total time** — *not* the average of the two speeds.\n\n$$v_{avg} = \\fra",
+          "answer_chars": 619,
+          "answer_sha256": "cec6e5690f9cffc85f42e919a3a6065308e49a3e52117d0a10d4efeff98f9a1c"
+        },
+        "ctx8k": {
+          "ok": true,
+          "wall_s": 2.268,
+          "completion_tokens": 128,
+          "decode_tps": 142.6,
+          "prompt_tps": 4260.3,
+          "predicted_n": 128,
+          "predicted_ms": 897.7,
+          "draft_n": 127,
+          "draft_n_accepted": 69,
+          "answer_head": "The user has given a huge block of random Greek-letter tokens — essentially gibberish word salad. They ask to \"Summarise",
+          "answer_chars": 607,
+          "answer_sha256": "91203bf8d3d62491e93c939645e25bffe7b3ea69d007293574841a7ecdd85c69"
+        },
+        "ctx32k": {
+          "ok": true,
+          "wall_s": 5.895,
+          "completion_tokens": 128,
+          "decode_tps": 137.2,
+          "prompt_tps": 4658.3,
+          "predicted_n": 128,
+          "predicted_ms": 933.2,
+          "draft_n": 137,
+          "draft_n_accepted": 68,
+          "answer_head": "The text has no real theme —The user has given a huge block of random Greek-letter words that look like ML/LLM infrastru",
+          "answer_chars": 580,
+          "answer_sha256": "5fa96d629f11911f8bc8ed3eaf929b7e9a94a07154ba80a2a387288717a783d1"
+        }
+      },
+      "health_s": 16.1,
+      "draft_log_lines": [],
+      "warmup": {
+        "ok": true,
+        "wall_s": 1.409,
+        "completion_tokens": 128,
+        "decode_tps": 153.9,
+        "prompt_tps": 2692.8,
+        "predicted_n": 128,
+        "predicted_ms": 831.5,
+        "draft_n": 120,
+        "draft_n_accepted": 74,
+        "answer_head": "The user has given a long list of Greek-letter words in a seemingly random order, and asks to \"Summarise the text above ",
+        "answer_chars": 555,
+        "answer_sha256": "948e5a04ba3f60dcd483b79542ac9e6bde23bcf00f38ff15b19f32c11b39404d"
+      },
+      "summary": {
+        "en-explain": {
+          "n_ok": 1,
+          "n_total": 1,
+          "decode_median": 171.1,
+          "decode_samples": [
+            171.1
+          ],
+          "draft_accepted": 160,
+          "draft_total": 265,
+          "draft_accept_rate": 0.6038,
+          "completion_tokens": 256
+        },
+        "en-sql": {
+          "n_ok": 1,
+          "n_total": 1,
+          "decode_median": 180.6,
+          "decode_samples": [
+            180.6
+          ],
+          "draft_accepted": 165,
+          "draft_total": 252,
+          "draft_accept_rate": 0.6548,
+          "completion_tokens": 256
+        },
+        "en-story": {
+          "n_ok": 1,
+          "n_total": 1,
+          "decode_median": 154.2,
+          "decode_samples": [
+            154.2
+          ],
+          "draft_accepted": 146,
+          "draft_total": 277,
+          "draft_accept_rate": 0.5271,
+          "completion_tokens": 256
+        },
+        "zh-https": {
+          "n_ok": 1,
+          "n_total": 1,
+          "decode_median": 152.7,
+          "decode_samples": [
+            152.7
+          ],
+          "draft_accepted": 145,
+          "draft_total": 271,
+          "draft_accept_rate": 0.5351,
+          "completion_tokens": 256
+        },
+        "zh-sort": {
+          "n_ok": 1,
+          "n_total": 1,
+          "decode_median": 181.0,
+          "decode_samples": [
+            181.0
+          ],
+          "draft_accepted": 164,
+          "draft_total": 252,
+          "draft_accept_rate": 0.6508,
+          "completion_tokens": 256
+        },
+        "zh-autumn": {
+          "n_ok": 1,
+          "n_total": 1,
+          "decode_median": 176.1,
+          "decode_samples": [
+            176.1
+          ],
+          "draft_accepted": 163,
+          "draft_total": 243,
+          "draft_accept_rate": 0.6708,
+          "completion_tokens": 256
+        },
+        "code-rust": {
+          "n_ok": 1,
+          "n_total": 1,
+          "decode_median": 176.7,
+          "decode_samples": [
+            176.7
+          ],
+          "draft_accepted": 202,
+          "draft_total": 312,
+          "draft_accept_rate": 0.6474,
+          "completion_tokens": 320
+        },
+        "math-train": {
+          "n_ok": 1,
+          "n_total": 1,
+          "decode_median": 207.9,
+          "decode_samples": [
+            207.9
+          ],
+          "draft_accepted": 176,
+          "draft_total": 221,
+          "draft_accept_rate": 0.7964,
+          "completion_tokens": 256
+        },
+        "ctx8k": {
+          "n_ok": 1,
+          "n_total": 1,
+          "decode_median": 142.6,
+          "decode_samples": [
+            142.6
+          ],
+          "draft_accepted": 69,
+          "draft_total": 127,
+          "draft_accept_rate": 0.5433,
+          "completion_tokens": 128
+        },
+        "ctx32k": {
+          "n_ok": 1,
+          "n_total": 1,
+          "decode_median": 137.2,
+          "decode_samples": [
+            137.2
+          ],
+          "draft_accepted": 68,
+          "draft_total": 137,
+          "draft_accept_rate": 0.4964,
+          "completion_tokens": 128
+        }
+      },
+      "nonfinite_lines": 0,
+      "overall": {
+        "decode_median": 173.6,
+        "decode_mean": 168.01
+      }
+    }
+  }
+}

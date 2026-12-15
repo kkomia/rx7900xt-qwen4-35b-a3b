@@ -17,8 +17,16 @@ Qwen4-35B-A3B（IQ3_XXS 系量化）· 单槽 · 524,288 token 上下文 · int8
 | prefill | 12288 |
 | 投机 | `--spec 4` + MTP |
 | hipBLASLt 表 | [PR #9769](https://github.com/Niko1221/Strata/pull/9769) 的 Qwen4 30 行表；快照在 `config/tuning/` |
-| 环境开关 | 54 个（decode / verify / MTP / 内存 / hipBLASLt），列表在配置文件的 `env` |
+| 环境开关 | 55 个（decode / verify / MTP / 内存 / hipBLASLt / FUSION-001 草稿词表），列表在配置文件的 `env` |
 | 视觉 | CPU 读取器 |
+
+**2026-12-15 FUSION-001 已晋升**：`env.STRATA_MTP_DRAFT_VOCAB` 指向独立融合项目的通用草稿词表
+（106,299 ids，覆盖全部 CJK/Latin；冻结在 `strata-fusion/assets/qwen4-draft-vocab-general.bin`）。
+与全草稿头同卡同模型交叉 A/B：四块新 prompt 配对 decode **+5.27%**（bootstrap95% CI +4.67–5.89%），
+短任务 +4.36%，8K/32K 长上下文 +9.58%，无 non-finite/错误；晋升后重启加载106299-token草稿头，
+`_verify_service.py` exit0，decode190.5/194.3 tok/s、草稿243/336与243/347、视觉四色正确。
+下方标准指标表是晋升前基线的原始测量（不重写历史）；项目证据见
+[FUSION-PROJECT-2026-12-15.md](docs/FUSION-PROJECT-2026-12-15.md)。
 
 ## 实测
 

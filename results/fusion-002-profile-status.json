@@ -1,0 +1,64 @@
+{
+  "experiment": "FUSION-002-discovery",
+  "note": "Profiling slows decode; use shares only",
+  "requests": [
+    {
+      "name": "code384",
+      "wall_s": 2.49,
+      "usage": {
+        "prompt_tokens": 36,
+        "completion_tokens": 384,
+        "total_tokens": 420,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 384
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 36,
+        "prompt_ms": 140.1,
+        "prompt_per_token_ms": 3.892,
+        "prompt_per_second": 257.0,
+        "predicted_n": 384,
+        "predicted_ms": 2347.5,
+        "predicted_per_token_ms": 6.113,
+        "predicted_per_second": 163.6,
+        "draft_n": 382,
+        "draft_n_accepted": 236,
+        "at": 1797298207
+      }
+    },
+    {
+      "name": "prose2k",
+      "wall_s": 1.925,
+      "usage": {
+        "prompt_tokens": 1472,
+        "completion_tokens": 256,
+        "total_tokens": 1728,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 256
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 1472,
+        "prompt_ms": 536.2,
+        "prompt_per_token_ms": 0.364,
+        "prompt_per_second": 2745.2,
+        "predicted_n": 256,
+        "predicted_ms": 1371.3,
+        "predicted_per_token_ms": 5.357,
+        "predicted_per_second": 186.7,
+        "draft_n": 237,
+        "draft_n_accepted": 172,
+        "at": 1797298211
+      }
+    }
+  ]
+}

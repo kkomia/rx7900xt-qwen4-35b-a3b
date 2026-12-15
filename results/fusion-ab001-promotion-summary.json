@@ -1,0 +1,155 @@
+{
+  "experiment": "FUSION-001 promotion gate",
+  "candidate_env": "STRATA_MTP_DRAFT_VOCAB=strata-fusion/assets/qwen4-draft-vocab-general.bin",
+  "asset_sha256": "b1e1d3a7a9e4bf862dcd5923ce661fb59bbd07907e594df5cf86a62ac235cb91",
+  "blocks": [
+    {
+      "file": "ab001-promotion-block3-A-B.json",
+      "order": [
+        "A",
+        "B"
+      ],
+      "A_mean": 172.18,
+      "B_mean": 179.84,
+      "delta_pct": 4.449,
+      "nonfinite_A": 0,
+      "nonfinite_B": 0,
+      "B_draft_log": [
+        "strata mtp: draft head over 106299 tokens (170.3 MiB)"
+      ]
+    },
+    {
+      "file": "ab001-promotion-block4-B-A.json",
+      "order": [
+        "B",
+        "A"
+      ],
+      "A_mean": 168.01,
+      "B_mean": 176.69,
+      "delta_pct": 5.166,
+      "nonfinite_A": 0,
+      "nonfinite_B": 0,
+      "B_draft_log": [
+        "strata mtp: draft head over 106299 tokens (170.3 MiB)"
+      ]
+    },
+    {
+      "file": "ab001-promotion-block5-B-A.json",
+      "order": [
+        "B",
+        "A"
+      ],
+      "A_mean": 168.77,
+      "B_mean": 179.12,
+      "delta_pct": 6.133,
+      "nonfinite_A": 0,
+      "nonfinite_B": 0,
+      "B_draft_log": [
+        "strata mtp: draft head over 106299 tokens (170.3 MiB)"
+      ]
+    },
+    {
+      "file": "ab001-promotion-block6-A-B.json",
+      "order": [
+        "A",
+        "B"
+      ],
+      "A_mean": 167.73,
+      "B_mean": 176.67,
+      "delta_pct": 5.33,
+      "nonfinite_A": 0,
+      "nonfinite_B": 0,
+      "B_draft_log": [
+        "strata mtp: draft head over 106299 tokens (170.3 MiB)"
+      ]
+    }
+  ],
+  "per_workload": {
+    "en-explain": {
+      "A_mean": 158.975,
+      "B_mean": 165.5,
+      "delta_pct": 4.104,
+      "B_wins": 3
+    },
+    "en-sql": {
+      "A_mean": 181.525,
+      "B_mean": 193.45,
+      "delta_pct": 6.569,
+      "B_wins": 4
+    },
+    "en-story": {
+      "A_mean": 153.925,
+      "B_mean": 157.95,
+      "delta_pct": 2.615,
+      "B_wins": 4
+    },
+    "zh-https": {
+      "A_mean": 159.7,
+      "B_mean": 162.65,
+      "delta_pct": 1.847,
+      "B_wins": 2
+    },
+    "zh-sort": {
+      "A_mean": 179.95,
+      "B_mean": 192.125,
+      "delta_pct": 6.766,
+      "B_wins": 4
+    },
+    "zh-autumn": {
+      "A_mean": 170.125,
+      "B_mean": 186.7,
+      "delta_pct": 9.743,
+      "B_wins": 4
+    },
+    "code-rust": {
+      "A_mean": 174.025,
+      "B_mean": 172.8,
+      "delta_pct": -0.704,
+      "B_wins": 2
+    },
+    "math-train": {
+      "A_mean": 219.95,
+      "B_mean": 227.975,
+      "delta_pct": 3.649,
+      "B_wins": 4
+    },
+    "ctx8k": {
+      "A_mean": 143.625,
+      "B_mean": 157.75,
+      "delta_pct": 9.835,
+      "B_wins": 4
+    },
+    "ctx32k": {
+      "A_mean": 149.925,
+      "B_mean": 163.9,
+      "delta_pct": 9.321,
+      "B_wins": 3
+    }
+  },
+  "notes": [
+    "Four additional fresh-process blocks; balanced order AB,BA,BA,AB.",
+    "Fresh prompt set, greedy, production exe/model/other54 env unchanged.",
+    "Block-level bootstrap resamples four paired mean ratios with replacement (20k, seed1).",
+    "Answers are not byte-identical: target verifies drafts and IQ kernels round differently with different verify windows; docs/DETAILS.md documents this. No non-finite/errors; manual spot-check coherent."
+  ],
+  "summary": {
+    "A_grand_mean": 169.173,
+    "B_grand_mean": 178.08,
+    "mean_paired_delta_pct": 5.269,
+    "bootstrap95ci_pct": [
+      4.67,
+      5.89
+    ],
+    "blocks_B_won": 4,
+    "short8_A_mean": 174.772,
+    "short8_B_mean": 182.394,
+    "short8_delta_pct": 4.361,
+    "long_context_delta_pct": 9.578,
+    "A_draft_accepted": 5828,
+    "A_draft_total": 9491,
+    "A_acceptance": 0.6141,
+    "B_draft_accepted": 5705,
+    "B_draft_total": 9424,
+    "B_acceptance": 0.6054
+  }
+}

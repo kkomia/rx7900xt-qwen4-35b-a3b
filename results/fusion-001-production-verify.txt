@@ -1,0 +1,11 @@
+engine version : 0.1.75.2
+loaded         : True
+context        : 524288
+concurrency    : {'serving': 1, 'requested': 1}
+vision         : {'enabled': True, 'available': True, 'error': None}
+
+--- decode check (code prompt, 384 tokens) ---
+predicted_n=384  predicted_per_second=194.3  draft accepted=243/347
+
+--- vision check (four quadrants) ---
+vision answer: Red, Green, Blue, Yellow
