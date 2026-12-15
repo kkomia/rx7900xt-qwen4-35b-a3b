@@ -17,7 +17,7 @@ Qwen4-35B-A3B（IQ3_XXS 系量化）· 单槽 · 524,288 token 上下文 · int8
 | prefill | 12288 |
 | 投机 | `--spec 4` + MTP |
 | hipBLASLt 表 | [PR #9769](https://github.com/Niko1221/Strata/pull/9769) 的 Qwen4 30 行表；快照在 `config/tuning/` |
-| 环境开关 | 55 个（decode / verify / MTP / 内存 / hipBLASLt / FUSION-001 草稿词表），列表在配置文件的 `env` |
+| 环境开关 | 56 个（decode / verify / MTP / 内存 / hipBLASLt / FUSION-001 草稿词表 / FUSION-008 设备端hit规划），列表在配置文件的 `env` |
 | 视觉 | CPU 读取器 |
 
 **2026-12-15 FUSION-001 已晋升**：`env.STRATA_MTP_DRAFT_VOCAB` 指向独立融合项目的通用草稿词表
@@ -27,6 +27,19 @@ Qwen4-35B-A3B（IQ3_XXS 系量化）· 单槽 · 524,288 token 上下文 · int8
 `_verify_service.py` exit0，decode190.5/194.3 tok/s、草稿243/336与243/347、视觉四色正确。
 下方标准指标表是晋升前基线的原始测量（不重写历史）；项目证据见
 [FUSION-PROJECT-2026-12-15.md](docs/FUSION-PROJECT-2026-12-15.md)。
+
+**2026-12-15 FUSION-008 已晋升**：`env.STRATA_VERIFY_DEVICE_HITS=1`。顺着 FUSION-002a
+捕获图发现，现役高命中率缓存虽约99%命中，partial-residency 路径仍每层发射空 PCIe
+expert kernel并等待；Strata 已有的设备端 hit 规划开关令 `pcie_frac=0`、miss全走CPU，
+去掉空发射和 plan/PCIe flag waits。A为FUSION-001后现役配置，D只加此env；四块新
+prompt、顺序AD/DA/DA/AD、每臂40请求：D **4/4块胜**，块等权均值 **+3.94%**（20k
+bootstrap95% CI **+2.24–5.40%**）；短任务+2.84%、8K+12.92%、32K+5.78%，长任务样本少
+波动大；草稿接受率A61.32%→D60.16%，80请求全成功、无 non-finite。配置 SHA-256
+`1ef0f1bb…6e14052`→`c2ac1bb0…edbc466`；重启后 `loaded:true`、`_verify_service.py`
+exit0、decode189.6 tok/s、视觉四色正确。边界：收益依赖高缓存命中率，冷缓存/大量miss
+未证；不是新量化，不宣称每prompt或长上下文纯kernel收益。证据见
+[FUSION-PROJECT-2026-12-15.md](docs/FUSION-PROJECT-2026-12-15.md) 与融合项目
+`strata-fusion/docs/FUSION-008-DEVICE-HITS.md`。
 
 ## 实测
 

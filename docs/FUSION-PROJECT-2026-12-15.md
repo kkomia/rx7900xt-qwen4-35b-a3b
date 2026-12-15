@@ -76,8 +76,59 @@ Hipfire的verify int8-activation GEMV只有在该组件可替换时才有利：�
 routed-expert当前dtype与可能已有int8部分。剖析后生产已恢复：health loaded:true、draft head106299日志。
 详报项目 `docs/FUSION-002-PROFILE.md` 与 `results/fusion-002-profile-*`。
 
+### FUSION-002a：发现“要移植的 int8 小批量 GEMV”已经在现役，改用剩余热点
+
+后续核查源码并抓实际 `STRATA_VERIFY_NODES=2` 图（原始节点计数在一次性隔离日志中，源码
+commit `437f76a`）：`verify.cpp` 的 routed-expert VRAM-hit 调 `native_expert_grouped`，
+激活已是 `block_q8_1`，`Fmt::dot` 走 `vec_dot_iq*_q8_1` + `ggml_cuda_dp4a`（RDNA3
+`v_dot4_i32_i8`），gate/up 还用 `native_gu_fused_kernel` 融合 SwiGLU/下一层量化。
+Hipfire 的 int8-activation 小批量 GEMV 与 Strata 的路径同类，不需要重复移植；其
+MQ4G256V2布局不能直接用于 Strata 混合格式。实际 `native_experts.txt` 为每层混合：
+gu IQ3_S×18/IQ2_S×9/IQ2_XXS×5/IQ2_XS×4/IQ3_XXS×3/IQ1_M×1，down IQ3_S×30/Q4_K×6/
+IQ3_XXS×4（不是全 IQ3_XXS）；1-token窗口1453节点与此严格对应。结论：FUSION-002
+收口为“已有能力，无需写重复kernel”；仅余 persistent grid、nontemporal load 等微思路，
+要单独微基准。详报融合项目 `docs/FUSION-002-PROFILE.md`。
+
+同一张图还暴露：每层有空的 `native_gu_multi_kernel`/`native_down_multi_kernel` 是
+没有 PCIe miss 时也发射的第二个 grouped 调用，profile 中 `PCIe grp` 0.17+0.05ms
+及 waitA/waitB 就是可动目标。另试 `STRATA_RDNA23=1`：AB轮A166.30/B180.27，反向
+B165.63/A173.80，第二启动位置总更快，profile的 VRAM hits 3.64 vs3.56ms 无目标收益；
+判定顺序噪声/不稳定，不采纳（融合项目 `docs/FUSION-007-RDNA23-NO-GO.md`）。
+
+### FUSION-008：设备端 VRAM-hit planning 晋升（2026-12-15）
+
+Strata 已有 `STRATA_VERIFY_DEVICE_HITS=1`：native pack、pcie_frac自动时，它把
+pcie_frac置0（miss全由CPU pool算）、设备上规划hit组，去掉host plan/PCIe flag waits
+及空PCIe expert发射。实验脚本 `strata-fusion/experiments/ab_env.py`；A为FUSION-001
+后55开关现役配置，D仅加此env；每臂独立进程、丢弃式2K warmup、greedy。
+
+- 首轮3prompt两向：AD A177.07→D180.23（+1.78%），DA D183.73→A180.57（+1.75%）。
+- 对照profile（单独诊断，不作性能SLA）：code384稳态窗口15.86→15.40ms，GPU stages
+  12.68→12.17ms；waitA GDN0.40→0.03、waitB+PCIe grp（GDN0.37/QSA0.25）消失，代价是
+  GDN waitCPU0.14→0.41、plan+bell0.13→0.22等，净省约0.3–0.5ms/window。
+- 扩大验证：四块各10条新prompt（英/中/代码/数学/8K/32K），顺序AD/DA/DA/AD；原始结果
+  `strata-fusion/results/fusion-008-promotion-block1..4-*`。
+  A/D各：175.26/184.17、176.12/182.56、175.74/185.78、179.52/181.84，**D 4/4胜**；
+  块等权 **+3.94%**，20k块bootstrap95 **+2.24%–+5.40%**；合并40条 A176.66→D183.59
+  tok/s（+3.92%）。短任务8条+2.84%；8K +12.92%、32K +5.78%（各4次，长上下文接受率
+  也更高，别当纯kernel收益）。逐prompt均值9/10正，zh-autumn −4.21%。总草稿接受率
+  A61.32%→D60.16%，不是靠多收草稿；A/B各40请求全成功无non-finite，两臂同配置跨进程
+  greedy文本也不字节相同（既有MTP窗口行为），未宣称质量提升/字节等价。
+- 晋升：根配置只加 `STRATA_VERIFY_DEVICE_HITS=1`，env55→56，SHA-256
+  `1ef0f1bb…e14052`→`c2ac1bb04ea64909628075ceaff45d2bb535ef4b9ac5684c775fb69dbedbc466`；
+  脱敏 example 同步；回退副本融合项目 `.runtime/production-before-fusion008.json`
+  （gitignored，含真实密钥，勿外发）。10:56重启8081：health loaded:true；日志
+  `STRATA_VERIFY_DEVICE_HITS=1 -> pcie_frac 0.00`、`planning VRAM expert hits on-device`、
+  draft head106299；`_verify_service.py` exit0，decode189.6 tok/s、drafts240/371、视觉四色对。
+- 边界：此路径依赖高专家缓存命中（本机稳态98.8–99.1%）；冷缓存/大量miss时CPU pool等待
+  可能吞掉收益，未证。下一项 FUSION-003 的 HIP 缺口真实存在：`qsa_decode_attn_split`
+  在 `__HIPCC__` 下直接返回false；先32K profile/微基准，再决定写WMMA split-K HIP原型。
+  详报融合项目 `docs/FUSION-008-DEVICE-HITS.md`。
+
 ## 生产状态
 
-为 A/B 暂停8081后已恢复（重启记录和验证日志在 `strata-fusion/results/`）；health `loaded:true`，`_verify_service.py` exit0，
-decode179.7 tok/s（草稿245/358），视觉四色全对；8184/8185端口/临时引擎已清理；含密钥的临时config
-已删除且不入库。项目、证据、脚本、结果和待办在 `D:\models\Qwen4-35B-A3B\strata-fusion\README.md`。
+FUSION-001+008现役。为A/B暂停8081后已于10:56恢复；重启/验证日志在
+`strata-fusion/results/`，health `loaded:true`，`_verify_service.py` exit0（decode189.6 tok/s、
+drafts240/371、视觉Red,Green,Blue,Yellow）；8184–8187端口/临时引擎已清理；含密钥临时
+config已删除且不入库。引擎源码与exe未改（SHA-256 `63f06909…66014776`），回退只需恢复
+配置并重启。项目、证据、脚本、结果和待办在 `D:\models\Qwen4-35B-A3B\strata-fusion\README.md`。

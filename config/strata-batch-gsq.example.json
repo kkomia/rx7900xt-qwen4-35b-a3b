@@ -105,7 +105,8 @@
   "STRATA_ARENA_RAM_WAIT_S": "0",
   "STRATA_RESIDENT_HEADROOM_GIB": "5",
   "STRATA_HIPBLASLT_TUNING": "D:/models/Qwen4-35B-A3B/engine-wave32/tuning/gfx1100-hipblaslt-100500-qwen4.txt",
-  "STRATA_MTP_DRAFT_VOCAB": "D:/models/Qwen4-35B-A3B/strata-fusion/assets/qwen4-draft-vocab-general.bin"
+  "STRATA_MTP_DRAFT_VOCAB": "D:/models/Qwen4-35B-A3B/strata-fusion/assets/qwen4-draft-vocab-general.bin",
+  "STRATA_VERIFY_DEVICE_HITS": "1"
  },
  "host": "0.0.0.0",
  "api_key": "REPLACE_WITH_YOUR_KEY"

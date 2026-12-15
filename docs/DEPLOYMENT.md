@@ -71,7 +71,8 @@ curl -s -S --max-time 10 http://127.0.0.1:8081/health
 ```
 
 日常启动入口是根目录 `strata-webui.bat`：它固定读取根目录 `strata-batch-gsq.json`
-（当前为上面这套 55 开关 + PR #9769 Qwen4 30 行调优表 + FUSION-001 通用草稿词表），以 `--port 8081 --open` 启动。
+（当前为上面这套 56 开关 + PR #9769 Qwen4 30 行调优表 + FUSION-001 通用草稿词表 +
+FUSION-008 设备端 VRAM-hit 规划），以 `--port 8081 --open` 启动。
 桌面 `Strata WebUI.lnk` 指向它；桌面 `Strata GSQ-RCO.bat` 只是 `call` 它的包装。
 `make_link.ps1` 同时重建快捷方式并重写该包装，修改默认配置只需改根配置和根启动器，
 不要在桌面另存一份参数。当前 8081 服务已在该配置上运行，改启动入口无需重启它。
